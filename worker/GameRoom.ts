@@ -395,8 +395,9 @@ export class GameRoom extends DurableObject {
       }
     } else if (retryOnMiss(s)) {
       // 練習の競争・対戦のミスOK: ミスは何度してもよい。自分の番のまま、残り時間で打ち直す
+      // 理由（「正しくは〜」など答えのヒントになる解説）は出さない
       seat.misses += 1;
-      room.notice = `${label(player)}の「${word}」は使えません：${String(data.reason || '')}`;
+      room.notice = `${label(player)}の「${word}」は使えません`;
       // 残り時間に下限は付けない（時間切れ寸前に使えない単語を送り続けて、時間を引き延ばせないように）
       room.turnDeadline = leftMs !== null ? Date.now() + leftMs : null;
     } else if (s.gameType === 'battle') {

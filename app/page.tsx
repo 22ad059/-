@@ -167,8 +167,8 @@ export default function Game() {
         }
         setInput('');
       } else if (missOk && timeLimit !== null) {
-        // ミスOK: 負けにせず、残り時間のまま打ち直す
-        setErrorMsg(`「${word}」は使えません：${data.reason || ''} もう一度！`);
+        // ミスOK: 負けにせず、残り時間のまま打ち直す。理由（答えのヒントになる解説）は出さない
+        setErrorMsg(`「${word}」は使えません。もう一度！`);
       } else {
         setGameOverReason(data.reason);
         if (isPvP) setLosingPlayer(currentPlayer);
