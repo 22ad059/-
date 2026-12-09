@@ -321,6 +321,24 @@ export default function Game() {
                 </div>
               </Link>
             </div>
+
+            {/* 実験ページへ */}
+            <Link
+              href="/experiment"
+              className="group card-shine flex items-center gap-4 text-left bg-gradient-to-br from-sky-500/20 to-indigo-600/20 backdrop-blur-xl border border-sky-400/20 rounded-3xl p-5 hover:border-sky-400/50 hover:from-sky-500/30 hover:to-indigo-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-sky-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-sky-950/50"
+            >
+              <div className="text-3xl" aria-hidden>🧪</div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2 mb-1">
+                  <h2 className="text-lg font-black text-white">実験に参加する</h2>
+                  <span className="text-[10px] font-bold text-sky-400/70 uppercase tracking-widest border border-sky-400/20 px-2 py-0.5 rounded-full">EXPERIMENT</span>
+                </div>
+                <p className="text-white/40 text-xs leading-relaxed">
+                  参加者 ID を入れて、研究用の実験をはじめる。
+                </p>
+              </div>
+              <span className="text-white/30 text-xl group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
+            </Link>
           </div>
         )}
 

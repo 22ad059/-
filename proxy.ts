@@ -21,7 +21,10 @@ export async function proxy(request: NextRequest) {
   if (isApi) {
     return NextResponse.json({ error: '合言葉の入力が必要です' }, { status: 401 });
   }
-  return NextResponse.redirect(new URL('/login', request.url));
+  // 合言葉を入れたあと、開こうとしていたページ（例: QR コードの /experiment）に戻れるようにする
+  const login = new URL('/login', request.url);
+  if (pathname !== '/') login.searchParams.set('next', pathname + request.nextUrl.search);
+  return NextResponse.redirect(login);
 }
 
 export const config = {

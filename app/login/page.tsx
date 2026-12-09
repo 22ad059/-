@@ -19,7 +19,9 @@ export default function LoginPage() {
         body: JSON.stringify({ passcode }),
       });
       if (res.ok) {
-        window.location.href = '/';
+        // 開こうとしていたページへ戻る（このサイト内のパスだけ。ほかのサイトへは飛ばさない）
+        const next = new URLSearchParams(window.location.search).get('next') ?? '';
+        window.location.href = next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : '/';
         return;
       }
       setError('合言葉が違います');
