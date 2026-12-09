@@ -17,22 +17,22 @@ const COLORS: Record<Variant, {
   inputFocus: string;
 }> = {
   violet: {
-    scoreBadge:  'from-violet-500/20 to-indigo-500/20 border-violet-400/20',
-    progressBar: 'from-violet-400 to-indigo-400 shadow-[0_0_8px_rgba(139,92,246,0.6)]',
-    userBubble:  'from-violet-500 to-indigo-600 shadow-violet-500/20',
-    chipHover:   'hover:bg-violet-500/20 hover:border-violet-400/30',
-    spinner:     'border-violet-400/40 border-t-violet-400',
-    restartBtn:  'from-violet-500 to-indigo-600',
-    inputFocus:  'focus:border-violet-400/60',
+    scoreBadge:  'from-indigo-100 to-indigo-100 border-indigo-200',
+    progressBar: 'from-indigo-500 to-blue-600 shadow-[0_0_8px_rgba(139,92,246,0.6)]',
+    userBubble:  'from-indigo-600 to-blue-800 shadow-indigo-300/40',
+    chipHover:   'hover:bg-indigo-100 hover:border-indigo-200',
+    spinner:     'border-indigo-300 border-t-indigo-400',
+    restartBtn:  'from-indigo-600 to-blue-800',
+    inputFocus:  'focus:border-indigo-300',
   },
   amber: {
-    scoreBadge:  'from-amber-500/20 to-orange-500/20 border-amber-400/20',
+    scoreBadge:  'from-amber-100 to-orange-100 border-amber-200',
     progressBar: 'from-amber-400 to-orange-400 shadow-[0_0_8px_rgba(245,158,11,0.6)]',
-    userBubble:  'from-amber-500 to-orange-600 shadow-amber-500/20',
-    chipHover:   'hover:bg-amber-500/20 hover:border-amber-400/30',
-    spinner:     'border-amber-400/40 border-t-amber-400',
-    restartBtn:  'from-amber-500 to-orange-600',
-    inputFocus:  'focus:border-amber-400/60',
+    userBubble:  'from-amber-600 to-orange-700 shadow-amber-300/40',
+    chipHover:   'hover:bg-amber-100 hover:border-amber-200',
+    spinner:     'border-amber-300 border-t-amber-400',
+    restartBtn:  'from-amber-600 to-orange-700',
+    inputFocus:  'focus:border-amber-300',
   },
 };
 
@@ -107,28 +107,28 @@ export default function PracticeGame({
       {/* ヘッダー */}
       <div className="flex items-center justify-between">
         {onBack ? (
-          <button onClick={onBack} className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors">
+          <button onClick={onBack} className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors">
             {backLabel}
           </button>
         ) : (
-          <div className="text-sm font-bold text-white/60">{headerNote}</div>
+          <div className="text-sm font-bold text-stone-600">{headerNote}</div>
         )}
         <div className={`flex items-center gap-2 bg-gradient-to-r ${c.scoreBadge} border px-4 py-2 rounded-full`}>
-          <span className="text-white font-black text-xl">{score}</span>
-          <span className="text-white/40 text-xs">pt</span>
+          <span className="text-stone-700 font-black text-xl">{score}</span>
+          <span className="text-stone-500 text-xs">pt</span>
         </div>
       </div>
 
       {/* 進捗バー */}
       <div>
-        <div className="flex justify-between text-xs text-white/30 mb-1.5">
+        <div className="flex justify-between text-xs text-stone-500 mb-1.5">
           <span>練習モード · {wordList.length} 語</span>
           <span>
             {hintsEnabled && <>自力 {selfCount} · ヒント {hintCount} · つづり修正 {spellCount} · </>}
             {usedCount} / {wordList.length} 使用済み
           </span>
         </div>
-        <div className="w-full bg-white/10 rounded-full h-1">
+        <div className="w-full bg-stone-100 rounded-full h-1">
           <div
             className={`bg-gradient-to-r ${c.progressBar} h-1 rounded-full transition-all duration-500`}
             style={{ width: `${progressPct}%` }}
@@ -140,12 +140,12 @@ export default function PracticeGame({
       {((genres && genres.length > 0) || (levels && levels.length > 0)) && (
         <div className="flex flex-wrap items-center gap-1.5">
           {genres?.map(g => (
-            <span key={g} className="text-[11px] font-bold text-white/70 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">
+            <span key={g} className="text-[11px] font-bold text-stone-600 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-full">
               {g}
             </span>
           ))}
           {levels?.map(l => (
-            <span key={l} className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${LEVEL_BADGE[l] ?? 'bg-white/10 text-white/40'}`}>
+            <span key={l} className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${LEVEL_BADGE[l] ?? 'bg-stone-100 text-stone-500'}`}>
               {l.replace('Level ', 'Lv.')}
             </span>
           ))}
@@ -153,30 +153,30 @@ export default function PracticeGame({
       )}
 
       {/* チャット履歴 */}
-      <div ref={chatRef} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 h-80 overflow-y-auto flex flex-col gap-3">
+      <div ref={chatRef} className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-4 h-80 overflow-y-auto flex flex-col gap-3">
         {history.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-white/20">
+          <div className="flex-1 flex flex-col items-center justify-center text-stone-500">
             <p className="text-sm font-medium">{inputMode ? '下の入力欄に英単語を入力して始めよう' : '下のカードから単語を選んで始めよう'}</p>
           </div>
         ) : (
           history.map((item, i) => (
             <div key={i} className={`flex flex-col animate-bubble-in ${item.isUser ? 'items-end' : 'items-start'}`}>
-              <span className="text-[10px] font-bold text-white/35 mb-1 px-1">{item.isUser ? 'あなた' : 'AI'}</span>
+              <span className="text-[10px] font-bold text-stone-500 mb-1 px-1">{item.isUser ? 'あなた' : 'AI'}</span>
               <div className={`max-w-full px-3.5 py-2.5 rounded-2xl ${
                 item.isUser
                   ? `bg-gradient-to-br ${c.userBubble} text-white rounded-tr-none shadow-lg`
-                  : 'bg-white/10 text-white border border-white/15 rounded-tl-none backdrop-blur-sm'
+                  : 'bg-stone-100 text-stone-700 border border-stone-300 rounded-tl-none backdrop-blur-sm'
               }`}>
                 {/* 英単語・和訳・レベル・ヒント・点数を横一列に並べる（狭いときだけ折り返す） */}
                 <div className="flex items-baseline gap-x-2 gap-y-1 flex-wrap">
                   <span className="text-lg font-black tracking-wide break-all">{item.word}</span>
                   {item.translation && (
-                    <span className={`text-sm font-bold ${item.isUser ? 'text-white' : 'text-white/85'}`}>{item.translation}</span>
+                    <span className="text-sm font-bold opacity-80">{item.translation}</span>
                   )}
                   <span className="inline-flex items-center gap-1 self-center whitespace-nowrap">
                     {item.level && item.level !== 'Unknown' && (
                       <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${
-                        item.isUser ? 'bg-black/30 text-white' : (LEVEL_BADGE[item.level] ?? 'bg-white/20 text-white')
+                        item.isUser ? 'bg-black/30 text-white' : (LEVEL_BADGE[item.level] ?? 'bg-stone-200 text-stone-700')
                       }`}>
                         {item.level.replace('Level ', 'Lv.')}
                       </span>
@@ -193,7 +193,7 @@ export default function PracticeGame({
                   </span>
                 </div>
                 {item.typedAs && (
-                  <div className="mt-1.5 text-white/90">
+                  <div className="mt-1.5">
                     <SpellDiff typed={item.typedAs} correct={item.word} />
                   </div>
                 )}
@@ -205,24 +205,24 @@ export default function PracticeGame({
 
       {/* エラー表示 */}
       {errorMsg && !gameOver && (
-        <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+        <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
           {errorMsg}
         </div>
       )}
 
       {/* 単語チップ or ゲームオーバー */}
       {gameOver ? (
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-6 text-center animate-fade-up">
-          <p className="text-white font-black text-xl">{gameOverReason}</p>
-          <p className="text-white/40 text-sm mt-1">スコア: {score} pt</p>
+        <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-6 text-center animate-fade-up">
+          <p className="text-stone-700 font-black text-xl">{gameOverReason}</p>
+          <p className="text-stone-500 text-sm mt-1">スコア: {score} pt</p>
           {hintsEnabled && (
-            <p className="text-white/60 text-sm mt-1">
-              自力 <span className="font-black text-white">{selfCount}</span> 語 · ヒント <span className="font-black text-amber-300">{hintCount}</span> 語 · つづり修正 <span className="font-black text-rose-300">{spellCount}</span> 回
+            <p className="text-stone-600 text-sm mt-1">
+              自力 <span className="font-black text-stone-700">{selfCount}</span> 語 · ヒント <span className="font-black text-amber-700">{hintCount}</span> 語 · つづり修正 <span className="font-black text-rose-600">{spellCount}</span> 回
             </p>
           )}
           {remaining.length > 0 && (
             <div className="mt-5 text-left">
-              <p className="text-xs font-bold text-white/40 mb-2">
+              <p className="text-xs font-bold text-stone-500 mb-2">
                 出せなかった単語 {remaining.length} 語
               </p>
               <div className="max-h-80 overflow-y-auto pr-1">
@@ -240,7 +240,7 @@ export default function PracticeGame({
             {onBack && (
               <button
                 onClick={onBack}
-                className="py-3 rounded-2xl font-black text-white/50 bg-white/5 border border-white/10 text-sm active:scale-95 transition-all hover:bg-white/10"
+                className="py-3 rounded-2xl font-black text-stone-600 bg-[#fffbf3]/75 border border-stone-200 text-sm active:scale-95 transition-all hover:bg-stone-100"
               >
                 戻る
               </button>
@@ -248,8 +248,8 @@ export default function PracticeGame({
           </div>
         </div>
       ) : (
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4">
-          <p className="text-xs text-white/30 mb-3">
+        <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-4">
+          <p className="text-xs text-stone-500 mb-3">
             {gameLoading
               ? 'AI が考え中...'
               : inputMode
@@ -261,12 +261,12 @@ export default function PracticeGame({
               <div className={`w-6 h-6 border-2 ${c.spinner} rounded-full animate-spin`} />
             </div>
           ) : remaining.length === 0 ? (
-            <p className="text-white/30 text-sm text-center py-2">使える単語がありません</p>
+            <p className="text-stone-500 text-sm text-center py-2">使える単語がありません</p>
           ) : inputMode ? (
             <>
               <div className="flex items-center gap-2">
                 <input
-                  className={`flex-1 min-w-0 bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 outline-none text-white font-bold placeholder:text-white/20 transition-colors ${c.inputFocus}`}
+                  className={`flex-1 min-w-0 bg-stone-100 border border-stone-200 rounded-xl px-3 py-2.5 outline-none text-stone-700 font-bold placeholder:text-stone-400 transition-colors ${c.inputFocus}`}
                   value={typedWord}
                   onChange={e => setTypedWord(e.target.value)}
                   onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && submitTyped()}
@@ -294,14 +294,14 @@ export default function PracticeGame({
                         if (w) onRevealHint?.(w.word);
                       }}
                       disabled={closed.length === 0}
-                      className="text-xs font-bold text-amber-300/90 border border-amber-400/30 hover:bg-amber-500/10 rounded-full px-3 py-1.5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                      className="text-xs font-bold text-amber-700 border border-amber-200 hover:bg-amber-50 rounded-full px-3 py-1.5 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                     >
                       ヒント（和訳）を1つ見る
                     </button>
                     {opened.length > 0 && (
                       <div className="flex flex-wrap gap-1.5 mt-2">
                         {opened.map(w => (
-                          <span key={w.word} className="text-xs font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full animate-fade-up">
+                          <span key={w.word} className="text-xs font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full animate-fade-up">
                             {w.translation || '（訳なし）'}
                           </span>
                         ))}
@@ -318,16 +318,16 @@ export default function PracticeGame({
                   key={w.word}
                   onClick={() => onPlayWord(w.word)}
                   disabled={gameLoading}
-                  className={`flex flex-col items-start px-3 py-2.5 rounded-xl bg-white/8 border border-white/10 text-left ${c.chipHover} transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed`}
+                  className={`flex flex-col items-start px-3 py-2.5 rounded-xl bg-white/90 border border-stone-200 text-left ${c.chipHover} transition-all active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed`}
                 >
                   <div className="flex items-center justify-between w-full gap-1 mb-0.5">
-                    <span className="font-black text-sm text-white truncate">{w.word}</span>
-                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${LEVEL_BADGE[w.level] ?? 'bg-white/10 text-white/40'}`}>
+                    <span className="font-black text-sm text-stone-700 truncate">{w.word}</span>
+                    <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold shrink-0 ${LEVEL_BADGE[w.level] ?? 'bg-stone-100 text-stone-500'}`}>
                       {w.level.replace('Level ', 'Lv.')}
                     </span>
                   </div>
                   {w.translation && (
-                    <span className="text-[11px] text-white/40 truncate w-full leading-tight">{w.translation}</span>
+                    <span className="text-[11px] text-stone-500 truncate w-full leading-tight">{w.translation}</span>
                   )}
                 </button>
               ))}
@@ -339,7 +339,7 @@ export default function PracticeGame({
       {onRetire && !gameOver && (
         confirmRetire ? (
           <div className="self-center flex items-center gap-2 animate-fade-up">
-            <span className="text-xs text-white/60">リタイアしますか？</span>
+            <span className="text-xs text-stone-600">リタイアしますか？</span>
             <button
               onClick={() => { setConfirmRetire(false); onRetire(); }}
               disabled={gameLoading}
@@ -349,7 +349,7 @@ export default function PracticeGame({
             </button>
             <button
               onClick={() => setConfirmRetire(false)}
-              className="text-xs font-bold text-white/50 border border-white/10 hover:bg-white/10 rounded-full px-4 py-1.5 transition-colors"
+              className="text-xs font-bold text-stone-600 border border-stone-200 hover:bg-stone-100 rounded-full px-4 py-1.5 transition-colors"
             >
               続ける
             </button>
@@ -358,7 +358,7 @@ export default function PracticeGame({
           <button
             onClick={() => setConfirmRetire(true)}
             disabled={gameLoading}
-            className="self-center text-xs font-bold text-white/30 hover:text-rose-300 border border-white/10 hover:border-rose-400/40 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
+            className="self-center text-xs font-bold text-stone-500 hover:text-rose-600 border border-stone-200 hover:border-rose-300 rounded-full px-4 py-1.5 transition-colors disabled:opacity-30"
           >
             リタイア
           </button>

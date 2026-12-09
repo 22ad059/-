@@ -182,12 +182,12 @@ export default function PracticePage() {
     return (
       <PageShell variant="amber" contentKey="boot">
         {bootError ? (
-          <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+          <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
             {bootError}
           </div>
         ) : (
           <div className="flex justify-center py-20">
-            <div className="w-8 h-8 border-2 border-amber-400/40 border-t-amber-300 rounded-full animate-spin" />
+            <div className="w-8 h-8 border-2 border-amber-300 border-t-amber-300 rounded-full animate-spin" />
           </div>
         )}
       </PageShell>
@@ -199,15 +199,15 @@ export default function PracticePage() {
     return (
       <PageShell variant="amber" contentKey={phase}>
         <header className="mb-8">
-          <Link href="/" className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors mb-6">
+          <Link href="/" className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors mb-6">
             ← トップへ戻る
           </Link>
           <div className="flex items-center justify-center gap-2 mb-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/practice-icon.png" alt="" className="h-9 w-auto" />
-            <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-amber-300 to-white bg-clip-text text-transparent animate-gradient-x">練習ゲーム</h1>
+            <h1 className="text-3xl font-black font-mincho tracking-wide bg-gradient-to-r from-red-700 via-amber-600 to-red-700 bg-clip-text text-transparent animate-gradient-x">練習ゲーム</h1>
           </div>
-          <p className="text-white/40 text-sm text-center">レベルとジャンルを選んで単語で対戦しよう</p>
+          <p className="text-stone-500 text-sm text-center">レベルとジャンルを選んで単語で対戦しよう</p>
         </header>
 
         <div className="flex flex-col gap-3">
@@ -218,23 +218,23 @@ export default function PracticePage() {
           <button
             onClick={() => setShowPreview(true)}
             disabled={!previewWords || previewWords.length === 0}
-            className="w-full py-3 rounded-2xl font-bold text-sm text-amber-200 bg-white/5 border border-amber-400/30 hover:bg-amber-500/10 hover:border-amber-400/50 transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
+            className="w-full py-3 rounded-2xl font-bold text-sm text-amber-700 bg-[#fffbf3]/75 border border-amber-200 hover:bg-amber-50 hover:border-amber-300 transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed"
           >
             {previewWords === null ? '単語を読み込み中…' : `選んだ単語を見る（${previewWords.length} 語）`}
           </button>
 
-          <p className="text-[11px] text-white/30 px-1">
+          <p className="text-[11px] text-stone-500 px-1">
             選んだジャンルに合う英単語を入力して AI と出し合う。困ったら和訳のヒントを見られる（ヒントを見た単語は別に数える）。選んだレベル以外の単語でも、ジャンルに合っていれば正解。選んだレベル・ジャンルの単語をすべて出し切ったらクリア。
           </p>
 
           {setupError && (
-            <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+            <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
               {setupError}
             </div>
           )}
 
           <button onClick={startPractice} disabled={!canStart}
-            className="w-full py-4 rounded-2xl font-black text-white text-base bg-gradient-to-r from-amber-500 to-orange-600 shadow-xl hover:from-amber-400 hover:to-orange-500 transition-all active:scale-95 disabled:opacity-20 disabled:cursor-not-allowed animate-glow [--glow:rgba(245,158,11,0.35)]">
+            className="w-full py-4 rounded-2xl font-black text-white text-base bg-gradient-to-r from-amber-600 to-orange-700 shadow-xl hover:from-amber-500 hover:to-orange-600 transition-all active:scale-95 disabled:opacity-20 disabled:cursor-not-allowed animate-glow [--glow:rgba(245,158,11,0.35)]">
             {loading ? '準備中...' : '練習ゲームを始める'}
           </button>
         </div>
@@ -245,16 +245,16 @@ export default function PracticePage() {
             role="dialog"
             aria-modal="true"
             aria-label="選んだ単語"
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-stone-900/30 backdrop-blur-sm px-4"
             onClick={() => setShowPreview(false)}
           >
             <div
-              className="w-full max-w-md max-h-[80vh] flex flex-col bg-slate-900 border border-white/10 rounded-3xl p-5 shadow-2xl animate-fade-up"
+              className="w-full max-w-md max-h-[80vh] flex flex-col bg-white border border-stone-200 rounded-3xl p-5 shadow-2xl animate-fade-up"
               onClick={e => e.stopPropagation()}
             >
               <div className="flex items-center justify-between mb-3">
-                <p className="font-black text-white">選んだ単語 <span className="text-amber-300">{previewWords.length} 語</span></p>
-                <button onClick={() => setShowPreview(false)} className="text-sm font-bold text-white/50 hover:text-white px-2 py-1">
+                <p className="font-black text-stone-700">選んだ単語 <span className="text-amber-700">{previewWords.length} 語</span></p>
+                <button onClick={() => setShowPreview(false)} className="text-sm font-bold text-stone-600 hover:text-stone-700 px-2 py-1">
                   閉じる
                 </button>
               </div>

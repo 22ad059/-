@@ -205,15 +205,15 @@ export default function StudyPage() {
     return (
       <PageShell contentKey={phase}>
         <header className="mb-8">
-          <Link href="/" className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors mb-6">
+          <Link href="/" className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors mb-6">
             ← トップへ戻る
           </Link>
           <div className="flex items-center justify-center gap-2 mb-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/study-icon.png" alt="" className="h-9 w-auto" />
-            <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-emerald-300 to-white bg-clip-text text-transparent animate-gradient-x">単語カード学習</h1>
+            <h1 className="text-3xl font-black font-mincho tracking-wide bg-gradient-to-r from-red-700 via-amber-600 to-red-700 bg-clip-text text-transparent animate-gradient-x">単語カード学習</h1>
           </div>
-          <p className="text-white/40 text-sm text-center">ジャンルとレベルを選んで学習しよう</p>
+          <p className="text-stone-500 text-sm text-center">ジャンルとレベルを選んで学習しよう</p>
         </header>
 
         <div className="flex flex-col gap-3">
@@ -221,12 +221,12 @@ export default function StudyPage() {
           <GenreSelector genres={genres} selectedGenres={selectedGenres} onChange={setSelectedGenres} />
 
           {/* 問題数 */}
-          <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl px-5 py-4">
+          <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl px-5 py-4">
             <div className="flex items-center justify-between mb-3">
-              <p className="text-xs font-bold text-white/40 uppercase tracking-widest">学習語数</p>
+              <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">学習語数</p>
               <button
                 onClick={() => setQuizSize(quizSizeMax)}
-                className="text-xs font-bold text-emerald-400/70 hover:text-emerald-400 transition-colors"
+                className="text-xs font-bold text-emerald-600 hover:text-emerald-600 transition-colors"
               >
                 最大にする
               </button>
@@ -235,16 +235,16 @@ export default function StudyPage() {
               <button
                 onClick={() => setQuizSize(Math.max(QUIZ_SIZE_MIN, effectiveQuizSize - 1))}
                 disabled={effectiveQuizSize <= QUIZ_SIZE_MIN}
-                className="w-10 h-10 rounded-xl bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed"
+                className="w-10 h-10 rounded-xl bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed"
               >−</button>
               <div className="flex-1 text-center">
-                <span className="text-3xl font-black text-white tabular-nums">{effectiveQuizSize}</span>
-                <span className="text-sm text-white/40 ml-1">語</span>
+                <span className="text-3xl font-black text-stone-700 tabular-nums">{effectiveQuizSize}</span>
+                <span className="text-sm text-stone-500 ml-1">語</span>
               </div>
               <button
                 onClick={() => setQuizSize(Math.min(quizSizeMax, effectiveQuizSize + 1))}
                 disabled={effectiveQuizSize >= quizSizeMax}
-                className="w-10 h-10 rounded-xl bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed"
+                className="w-10 h-10 rounded-xl bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed"
               >＋</button>
             </div>
             <input
@@ -255,14 +255,14 @@ export default function StudyPage() {
               onChange={e => setQuizSize(Number(e.target.value))}
               className="w-full mt-3 accent-emerald-400 cursor-pointer"
             />
-            <p className="text-xs text-white/20 text-center mt-2">
+            <p className="text-xs text-stone-500 text-center mt-2">
               {QUIZ_SIZE_MIN}〜{quizSizeMax} 語
               {availableCount !== null && `（該当 ${availableCount} 語）`}
             </p>
           </div>
 
           {setupError && (
-            <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+            <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
               {setupError}
             </div>
           )}
@@ -272,7 +272,7 @@ export default function StudyPage() {
             {loading ? '準備中...' : 'クイズ開始'}
           </button>
           <button onClick={startBrowse} disabled={!canStart}
-            className="w-full py-4 rounded-2xl font-black text-white/60 text-base bg-white/5 border border-white/10 hover:bg-white/10 transition-all active:scale-95 disabled:opacity-20 disabled:cursor-not-allowed backdrop-blur-sm">
+            className="w-full py-4 rounded-2xl font-black text-stone-600 text-base bg-[#fffbf3]/75 border border-stone-200 hover:bg-stone-100 transition-all active:scale-95 disabled:opacity-20 disabled:cursor-not-allowed backdrop-blur-sm">
             単語一覧を見る
           </button>
         </div>
@@ -290,15 +290,15 @@ export default function StudyPage() {
       <PageShell contentKey={phase}>
         <div className={`flex flex-col gap-4 ${selectedCount >= 2 ? 'pb-24' : ''}`}>
           <div className="flex items-center justify-between">
-            <button onClick={() => setPhase('setup')} className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors">
+            <button onClick={() => setPhase('setup')} className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors">
               ← 設定に戻る
             </button>
             <div className="flex items-center gap-2">
-              <span className="text-sm font-bold text-white/50">{browseWords.length} 語</span>
+              <span className="text-sm font-bold text-stone-600">{browseWords.length} 語</span>
               <button
                 onClick={() => setSelectMode(v => !v)}
                 className={`text-xs font-bold px-3 py-1.5 rounded-full border transition-all ${
-                  selectMode ? 'bg-violet-500/20 border-violet-400/40 text-violet-300' : 'bg-white/5 border-white/10 text-white/40 hover:text-white/70'
+                  selectMode ? 'bg-indigo-100 border-indigo-300 text-indigo-600' : 'bg-[#fffbf3]/75 border-stone-200 text-stone-500 hover:text-stone-600'
                 }`}
               >
                 {selectMode ? `${selectedCount}語選択中` : '選択モード'}
@@ -309,12 +309,12 @@ export default function StudyPage() {
           <div className="relative">
             <input type="text" value={searchQuery} onChange={e => setSearchQuery(e.target.value)}
               placeholder="単語・日本語で絞り込み..."
-              className="w-full bg-white/5 border border-white/10 backdrop-blur-sm text-white text-sm font-medium px-4 py-3 rounded-2xl outline-none focus:border-emerald-400/50 transition-colors placeholder:text-white/20"
+              className="w-full bg-[#fffbf3]/75 border border-stone-200 backdrop-blur-sm text-stone-700 text-sm font-medium px-4 py-3 rounded-2xl outline-none focus:border-emerald-300 transition-colors placeholder:text-stone-400"
             />
           </div>
 
           {filtered.length === 0 ? (
-            <p className="text-center text-white/30 text-sm py-10 bg-white/5 border border-white/10 rounded-2xl">該当する単語がありません</p>
+            <p className="text-center text-stone-500 text-sm py-10 bg-[#fffbf3]/75 border border-stone-200 rounded-2xl">該当する単語がありません</p>
           ) : (
             <WordCardGrid
               words={filtered}
@@ -331,16 +331,16 @@ export default function StudyPage() {
           )}
 
           <button onClick={startQuiz} disabled={loading}
-            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-xl shadow-emerald-500/20 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95 disabled:opacity-20">
+            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-xl shadow-emerald-300/40 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95 disabled:opacity-20">
             このジャンルでクイズ
           </button>
         </div>
 
         {selectedCount >= 2 && (
-          <div className="fixed bottom-0 left-0 right-0 p-4 bg-slate-900/80 backdrop-blur-xl border-t border-white/10 z-10">
+          <div className="fixed bottom-0 left-0 right-0 p-4 bg-[#fffbf3]/75 backdrop-blur-xl border-t border-stone-200 z-10">
             <div className="max-w-sm mx-auto">
               <button onClick={startPractice}
-                className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-violet-500 to-indigo-600 shadow-xl shadow-violet-500/30 hover:from-violet-400 hover:to-indigo-500 transition-all active:scale-95">
+                className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-indigo-600 to-blue-800 shadow-xl shadow-indigo-300/40 hover:from-indigo-500 hover:to-blue-700 transition-all active:scale-95">
                 {selectedCount}語で練習ゲームを始める
               </button>
             </div>
@@ -381,46 +381,46 @@ export default function StudyPage() {
       <PageShell contentKey={phase}>
         <div className="flex flex-col gap-4">
           <button onClick={() => { setShowAnswer(false); setPhase('setup'); }}
-            className="self-start inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors">
+            className="self-start inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors">
             ← 設定に戻る
           </button>
           <div>
-            <div className="flex justify-between text-xs text-white/30 mb-2">
+            <div className="flex justify-between text-xs text-stone-500 mb-2">
               <span>{current + 1} / {cards.length}</span>
               <span>{showAnswer ? '意味を確認中' : '単語を見る'}</span>
             </div>
-            <div className="w-full bg-white/10 rounded-full h-1.5">
+            <div className="w-full bg-stone-100 rounded-full h-1.5">
               <div className="bg-gradient-to-r from-emerald-400 to-teal-400 h-1.5 rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(52,211,153,0.6)]" style={{ width: `${progress}%` }} />
             </div>
           </div>
 
           <button onClick={() => setShowAnswer(v => !v)}
-            className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-10 text-center transition-all active:scale-[0.98] hover:bg-white/8 min-h-52">
-            <span className={`text-[10px] font-bold uppercase tracking-widest border px-2.5 py-1 rounded-full inline-block mb-5 ${LEVEL_COLORS[q.level] ?? 'text-white/30 border-white/10'}`}>
+            className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-10 text-center transition-all active:scale-[0.98] hover:bg-white/90 min-h-52">
+            <span className={`text-[10px] font-bold uppercase tracking-widest border px-2.5 py-1 rounded-full inline-block mb-5 ${LEVEL_COLORS[q.level] ?? 'text-stone-500 border-stone-200'}`}>
               {q.level}
             </span>
             {showAnswer ? (
               <div key={`answer-${current}`} className="animate-fade-up">
-                <p className="text-xs text-white/30 mb-2">意味</p>
-                <p className="text-4xl font-black text-emerald-400">{q.translation || q.genre}</p>
-                <p className="text-xs text-white/30 mt-4">{q.genre} · {q.pos}</p>
+                <p className="text-xs text-stone-500 mb-2">意味</p>
+                <p className="text-4xl font-black text-emerald-600">{q.translation || q.genre}</p>
+                <p className="text-xs text-stone-500 mt-4">{q.genre} · {q.pos}</p>
               </div>
             ) : (
               <div key={`question-${current}`} className="animate-fade-up">
-                <p className="text-5xl font-black text-white mb-3">{q.word}</p>
-                <p className="text-sm text-white/30">{q.pos}</p>
-                <p className="text-sm font-bold text-emerald-400/60 mt-5">タップして意味を見る</p>
+                <p className="text-5xl font-black text-stone-700 mb-3">{q.word}</p>
+                <p className="text-sm text-stone-500">{q.pos}</p>
+                <p className="text-sm font-bold text-emerald-600 mt-5">タップして意味を見る</p>
               </div>
             )}
           </button>
 
           <div className="grid grid-cols-2 gap-3">
             <button onClick={prev} disabled={current === 0}
-              className="py-3 rounded-2xl font-black text-white/50 bg-white/5 border border-white/10 hover:bg-white/10 disabled:opacity-20 disabled:cursor-not-allowed transition-all active:scale-95">
+              className="py-3 rounded-2xl font-black text-stone-600 bg-[#fffbf3]/75 border border-stone-200 hover:bg-stone-100 disabled:opacity-20 disabled:cursor-not-allowed transition-all active:scale-95">
               前へ
             </button>
             <button onClick={next}
-              className="py-3 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-500/20 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95">
+              className="py-3 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-lg shadow-emerald-300/40 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95">
               {current + 1 >= cards.length ? '結果へ' : '次へ'}
             </button>
           </div>
@@ -433,12 +433,12 @@ export default function StudyPage() {
   return (
     <PageShell contentKey={phase}>
       <div className="flex flex-col gap-4">
-        <Link href="/" className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors self-start">
+        <Link href="/" className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors self-start">
           ← トップへ戻る
         </Link>
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl overflow-hidden">
-          <div className="px-6 pt-8 pb-6 text-center bg-gradient-to-b from-emerald-500/15 to-transparent">
-            <p className="text-2xl font-black text-white">{cards.length} 語を学習完了</p>
+        <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl overflow-hidden">
+          <div className="px-6 pt-8 pb-6 text-center bg-gradient-to-b from-emerald-100 to-transparent">
+            <p className="text-2xl font-black text-stone-700">{cards.length} 語を学習完了</p>
           </div>
           <div className="px-5 pb-5">
             <WordCardGrid words={cards} />
@@ -447,11 +447,11 @@ export default function StudyPage() {
 
         <div className="grid grid-cols-2 gap-3">
           <button onClick={startQuiz} disabled={loading}
-            className="py-4 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-xl shadow-emerald-500/20 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95 disabled:opacity-20">
+            className="py-4 rounded-2xl font-black text-white bg-gradient-to-r from-emerald-500 to-teal-600 shadow-xl shadow-emerald-300/40 hover:from-emerald-400 hover:to-teal-500 transition-all active:scale-95 disabled:opacity-20">
             もう一回
           </button>
           <button onClick={() => setPhase('setup')}
-            className="py-4 rounded-2xl font-black text-white/50 bg-white/5 border border-white/10 hover:bg-white/10 transition-all active:scale-95">
+            className="py-4 rounded-2xl font-black text-stone-600 bg-[#fffbf3]/75 border border-stone-200 hover:bg-stone-100 transition-all active:scale-95">
             設定に戻る
           </button>
         </div>

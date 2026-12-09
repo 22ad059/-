@@ -331,25 +331,25 @@ export default function ExperimentPage() {
     return (
       <PageShell variant="amber" contentKey={phase}>
         <div className="flex flex-col gap-4 pt-10">
-          <h1 className="text-2xl font-black text-white text-center">英単語の学習</h1>
-          <p className="text-white/50 text-sm text-center">監督者の指示に従って、参加者 ID を入力してください。</p>
+          <h1 className="text-2xl font-black text-stone-700 text-center">英単語の学習</h1>
+          <p className="text-stone-600 text-sm text-center">監督者の指示に従って、参加者 ID を入力してください。</p>
           <input
             inputMode="numeric"
             value={pidInput}
             onChange={e => setPidInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && submitId()}
             placeholder="参加者 ID（例: 12）"
-            className="w-full bg-white/10 border border-white/10 rounded-2xl px-4 py-3 outline-none text-white text-lg font-bold text-center placeholder:text-white/20 focus:border-amber-400/60"
+            className="w-full bg-stone-100 border border-stone-200 rounded-2xl px-4 py-3 outline-none text-stone-700 text-lg font-bold text-center placeholder:text-stone-400 focus:border-amber-300"
             autoFocus
           />
-          {idError && <p role="alert" className="text-rose-300 text-sm font-bold text-center">{idError}</p>}
+          {idError && <p role="alert" className="text-rose-600 text-sm font-bold text-center">{idError}</p>}
           <button onClick={submitId} disabled={loadingSet || !pidInput.trim()}
-            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-500 to-orange-600 disabled:opacity-30 active:scale-95 transition-all">
+            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-600 to-orange-700 disabled:opacity-30 active:scale-95 transition-all">
             {loadingSet ? '読み込み中...' : '決定'}
           </button>
-          {pending > 0 && <p className="text-xs text-amber-200/70 text-center">前回の記録が {pending} 件未送信です（自動で再送します）</p>}
+          {pending > 0 && <p className="text-xs text-amber-700 text-center">前回の記録が {pending} 件未送信です（自動で再送します）</p>}
           <button onClick={() => { setIdError(''); setPhase('demo'); }}
-            className="mt-6 mx-auto px-4 py-2 rounded-full text-sm font-bold text-white/60 bg-white/5 border border-white/15 hover:text-white">
+            className="mt-6 mx-auto px-4 py-2 rounded-full text-sm font-bold text-stone-600 bg-[#fffbf3]/75 border border-stone-300 hover:text-stone-700">
             デモで試す（記録しません）
           </button>
         </div>
@@ -361,34 +361,34 @@ export default function ExperimentPage() {
     return (
       <PageShell variant="amber" contentKey={phase}>
         <div className="flex flex-col gap-4 pt-10">
-          <h1 className="text-2xl font-black text-white text-center">デモ</h1>
-          <p className="text-white/50 text-sm text-center">本番と同じ流れで試せます。記録はサーバーに送りません。</p>
+          <h1 className="text-2xl font-black text-stone-700 text-center">デモ</h1>
+          <p className="text-stone-600 text-sm text-center">本番と同じ流れで試せます。記録はサーバーに送りません。</p>
           <div>
-            <p className="text-white/40 text-xs font-bold mb-2">時間</p>
+            <p className="text-stone-500 text-xs font-bold mb-2">時間</p>
             <div className="grid grid-cols-2 gap-2">
               {DEMO_SPEEDS.map(o => (
                 <button key={o.speed} onClick={() => setDemoSpeed(o.speed)} aria-pressed={demoSpeed === o.speed}
                   className={`py-3 rounded-2xl text-sm font-bold border transition-colors ${demoSpeed === o.speed
-                    ? 'bg-amber-500/20 border-amber-400/60 text-amber-200'
-                    : 'bg-white/5 border-white/10 text-white/50'}`}>
+                    ? 'bg-amber-100 border-amber-300 text-amber-700'
+                    : 'bg-[#fffbf3]/75 border-stone-200 text-stone-600'}`}>
                   {o.label}
                 </button>
               ))}
             </div>
           </div>
           <div>
-            <p className="text-white/40 text-xs font-bold mb-2">語セット（押すと始まります）</p>
+            <p className="text-stone-500 text-xs font-bold mb-2">語セット（押すと始まります）</p>
             <div className="grid grid-cols-2 gap-2">
               {DEMO_SETS.map(s => (
                 <button key={s.id} disabled={loadingSet} onClick={() => void loadSet(s.id, 0, { speed: demoSpeed })}
-                  className="py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-500 to-orange-600 disabled:opacity-30 active:scale-95 transition-all">
+                  className="py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-600 to-orange-700 disabled:opacity-30 active:scale-95 transition-all">
                   {s.label}
                 </button>
               ))}
             </div>
           </div>
-          {idError && <p role="alert" className="text-rose-300 text-sm font-bold text-center">{idError}</p>}
-          <button onClick={backToStart} className="text-white/40 text-sm font-bold">← ID 入力に戻る</button>
+          {idError && <p role="alert" className="text-rose-600 text-sm font-bold text-center">{idError}</p>}
+          <button onClick={backToStart} className="text-stone-500 text-sm font-bold">← ID 入力に戻る</button>
         </div>
       </PageShell>
     );
@@ -398,25 +398,25 @@ export default function ExperimentPage() {
     return (
       <PageShell variant="amber" contentKey={phase}>
         <div className="flex flex-col gap-5 pt-10">
-          <div className="bg-white/5 border border-white/10 rounded-2xl p-5 text-center">
+          <div className="bg-[#fffbf3]/75 border border-stone-200 rounded-2xl p-5 text-center">
             {demo ? (
               <>
-                <p className="text-white text-3xl font-black">デモ</p>
-                <p className="text-white/50 text-xs mt-1">
+                <p className="text-stone-700 text-3xl font-black">デモ</p>
+                <p className="text-stone-600 text-xs mt-1">
                   記録しません · {DEMO_SPEEDS.find(o => o.speed === demo.speed)?.label ?? `${demo.speed} 倍速`}
                 </p>
               </>
             ) : (
               <>
-                <p className="text-white/50 text-sm">参加者 ID</p>
-                <p className="text-white text-3xl font-black">{pid}</p>
+                <p className="text-stone-600 text-sm">参加者 ID</p>
+                <p className="text-stone-700 text-3xl font-black">{pid}</p>
               </>
             )}
-            <p className="text-white/50 text-sm mt-4">語セット</p>
-            <p className="text-amber-300 text-2xl font-black">{setInfo.genre}</p>
-            <p className="text-white/40 text-xs mt-1">{words.length} 語</p>
+            <p className="text-stone-600 text-sm mt-4">語セット</p>
+            <p className="text-amber-700 text-2xl font-black">{setInfo.genre}</p>
+            <p className="text-stone-500 text-xs mt-1">{words.length} 語</p>
           </div>
-          <p className="text-white/60 text-sm text-center leading-relaxed">
+          <p className="text-stone-600 text-sm text-center leading-relaxed">
             {demo ? (
               <>本番と同じ流れで 3 周します。<br />「学習を始める」を押すと始まります。</>
             ) : (
@@ -427,10 +427,10 @@ export default function ExperimentPage() {
             )}
           </p>
           <button onClick={startSession}
-            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-500 to-orange-600 active:scale-95 transition-all">
+            className="w-full py-4 rounded-2xl font-black text-white bg-gradient-to-r from-amber-600 to-orange-700 active:scale-95 transition-all">
             学習を始める
           </button>
-          <button onClick={backToStart} className="text-white/40 text-sm font-bold">
+          <button onClick={backToStart} className="text-stone-500 text-sm font-bold">
             {demo ? '最初に戻る' : 'ID を入れ直す'}
           </button>
         </div>
@@ -445,18 +445,18 @@ export default function ExperimentPage() {
       <PageShell variant="amber" contentKey={intro ? 'intro' : `review-${round}`}>
         <div className="flex flex-col gap-4">
           <div className="text-center">
-            <p className="text-white/50 text-sm font-bold">
-              {demo && <span className="text-amber-300">デモ · </span>}
+            <p className="text-stone-600 text-sm font-bold">
+              {demo && <span className="text-amber-700">デモ · </span>}
               {intro ? `これから学習する ${words.length} 語` : `${round} / ${ROUNDS} 周目　終了`}
             </p>
             {setInfo && (
-              <p className="mt-2 inline-block px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-200 text-sm font-black">
+              <p className="mt-2 inline-block px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300 text-amber-700 text-sm font-black">
                 テーマ：{setInfo.genre}
               </p>
             )}
-            <h2 className="text-white text-xl font-black mt-2">{intro ? 'まずは単語を覚えよう' : '出せなかった単語を覚えよう'}</h2>
-            <p className="text-amber-300 text-4xl font-black tabular-nums mt-2">{mmss(reviewEndsAt - now)}</p>
-            <p className="text-white/40 text-xs mt-1">
+            <h2 className="text-stone-700 text-xl font-black mt-2">{intro ? 'まずは単語を覚えよう' : '出せなかった単語を覚えよう'}</h2>
+            <p className="text-amber-700 text-4xl font-black tabular-nums mt-2">{mmss(reviewEndsAt - now)}</p>
+            <p className="text-stone-500 text-xs mt-1">
               {intro ? '時間になると 1 周目が始まります'
                 : last ? '時間になると学習は終了します' : '時間になると自動で次の周が始まります'}
             </p>
@@ -471,24 +471,24 @@ export default function ExperimentPage() {
     return (
       <PageShell variant="amber" contentKey={phase}>
         <div className="flex flex-col gap-4 pt-16 text-center">
-          <h2 className="text-white text-2xl font-black">学習はこれで終わりです</h2>
+          <h2 className="text-stone-700 text-2xl font-black">学習はこれで終わりです</h2>
           {demo ? (
             <>
-              <p className="text-white/60 text-sm">デモなので記録はしていません。</p>
-              <button onClick={backToStart} className="mx-auto px-5 py-3 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-amber-500 to-orange-600">
+              <p className="text-stone-600 text-sm">デモなので記録はしていません。</p>
+              <button onClick={backToStart} className="mx-auto px-5 py-3 rounded-2xl text-sm font-black text-white bg-gradient-to-r from-amber-600 to-orange-700">
                 最初に戻る
               </button>
             </>
           ) : (
             <>
-              <p className="text-white/60 text-sm">画面はこのままにして、監督者の指示を待ってください。</p>
-              <p className={`text-xs font-bold ${pending ? 'text-rose-300' : 'text-emerald-300/80'}`}>
+              <p className="text-stone-600 text-sm">画面はこのままにして、監督者の指示を待ってください。</p>
+              <p className={`text-xs font-bold ${pending ? 'text-rose-600' : 'text-emerald-600'}`}>
                 {pending ? `記録 ${pending} 件が未送信です（自動で再送しています）` : '記録はすべて送信済みです'}
               </p>
             </>
           )}
           {!demo && pending > 0 && (
-            <button onClick={() => void flush()} className="mx-auto px-4 py-2 rounded-full text-sm font-bold text-white bg-white/10 border border-white/20">
+            <button onClick={() => void flush()} className="mx-auto px-4 py-2 rounded-full text-sm font-bold text-stone-700 bg-stone-100 border border-stone-300">
               今すぐ再送する
             </button>
           )}
@@ -512,7 +512,7 @@ export default function ExperimentPage() {
         onRestart={() => {}}
         // 3 周目は締め切りまで続けるのでリタイアを出さない
         onRetire={round < ROUNDS ? () => endRound('retire') : undefined}
-        headerNote={<span>{demo && <span className="text-amber-300">デモ · </span>}{round} / {ROUNDS} 周目 · 残り <span className="tabular-nums">{mmss(deadlineAt - now)}</span></span>}
+        headerNote={<span>{demo && <span className="text-amber-700">デモ · </span>}{round} / {ROUNDS} 周目 · 残り <span className="tabular-nums">{mmss(deadlineAt - now)}</span></span>}
         variant="amber"
         inputMode
         hintedWords={hintedWords}

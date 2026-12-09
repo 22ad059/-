@@ -1,8 +1,199 @@
 @import "tailwindcss";
 
+/* 和風・目にやさしい配色：Tailwind の色の彩度を全体に落とす */
+@theme {
+  --color-red-50: oklch(97.1% 0.010 17.38);
+  --color-red-100: oklch(93.6% 0.024 17.717);
+  --color-red-200: oklch(88.5% 0.046 18.334);
+  --color-red-300: oklch(78.8% 0.063 19.571);
+  --color-red-400: oklch(68.4% 0.105 22.216);
+  --color-red-500: oklch(61.7% 0.130 25.331);
+  --color-red-600: oklch(57.7% 0.135 27.325);
+  --color-red-700: oklch(50.5% 0.117 27.518);
+  --color-red-800: oklch(44.4% 0.097 26.899);
+  --color-red-900: oklch(39.6% 0.078 25.723);
+  --color-red-950: oklch(25.8% 0.051 26.042);
+  --color-orange-50: oklch(98.0% 0.012 73.684);
+  --color-orange-100: oklch(95.4% 0.028 75.164);
+  --color-orange-200: oklch(90.1% 0.057 70.697);
+  --color-orange-300: oklch(81.7% 0.070 66.29);
+  --color-orange-400: oklch(73.0% 0.101 55.934);
+  --color-orange-500: oklch(68.5% 0.117 47.604);
+  --color-orange-600: oklch(64.6% 0.122 41.116);
+  --color-orange-700: oklch(55.3% 0.107 38.402);
+  --color-orange-800: oklch(47.0% 0.086 37.304);
+  --color-orange-900: oklch(40.8% 0.068 38.172);
+  --color-orange-950: oklch(26.6% 0.043 36.259);
+  --color-amber-50: oklch(98.7% 0.017 95.277);
+  --color-amber-100: oklch(96.2% 0.044 95.617);
+  --color-amber-200: oklch(92.4% 0.090 95.746);
+  --color-amber-300: oklch(85.9% 0.093 91.605);
+  --color-amber-400: oklch(80.8% 0.104 84.429);
+  --color-amber-500: oklch(74.9% 0.103 70.08);
+  --color-amber-600: oklch(66.6% 0.098 58.318);
+  --color-amber-700: oklch(55.5% 0.090 48.998);
+  --color-amber-800: oklch(47.3% 0.075 46.201);
+  --color-amber-900: oklch(41.4% 0.062 45.904);
+  --color-amber-950: oklch(27.9% 0.042 45.635);
+  --color-yellow-50: oklch(98.7% 0.019 102.212);
+  --color-yellow-100: oklch(97.3% 0.053 103.193);
+  --color-yellow-200: oklch(94.5% 0.097 101.54);
+  --color-yellow-300: oklch(88.5% 0.100 98.111);
+  --color-yellow-400: oklch(83.2% 0.109 91.936);
+  --color-yellow-500: oklch(77.5% 0.101 86.047);
+  --color-yellow-600: oklch(68.1% 0.089 75.834);
+  --color-yellow-700: oklch(55.4% 0.074 66.442);
+  --color-yellow-800: oklch(47.6% 0.063 61.907);
+  --color-yellow-900: oklch(42.1% 0.052 57.708);
+  --color-yellow-950: oklch(28.6% 0.036 53.813);
+  --color-lime-50: oklch(98.6% 0.023 120.757);
+  --color-lime-100: oklch(96.7% 0.050 122.328);
+  --color-lime-200: oklch(93.8% 0.095 124.321);
+  --color-lime-300: oklch(87.7% 0.108 126.665);
+  --color-lime-400: oklch(82.1% 0.131 128.85);
+  --color-lime-500: oklch(74.8% 0.128 130.85);
+  --color-lime-600: oklch(64.8% 0.110 131.684);
+  --color-lime-700: oklch(53.2% 0.086 131.589);
+  --color-lime-800: oklch(45.3% 0.068 130.933);
+  --color-lime-900: oklch(40.5% 0.056 131.063);
+  --color-lime-950: oklch(27.4% 0.040 132.109);
+  --color-green-50: oklch(98.2% 0.013 155.826);
+  --color-green-100: oklch(96.2% 0.033 156.743);
+  --color-green-200: oklch(92.5% 0.063 155.995);
+  --color-green-300: oklch(85.1% 0.083 154.449);
+  --color-green-400: oklch(77.2% 0.115 151.711);
+  --color-green-500: oklch(70.3% 0.120 149.579);
+  --color-green-600: oklch(62.7% 0.107 149.214);
+  --color-green-700: oklch(52.7% 0.085 150.069);
+  --color-green-800: oklch(44.8% 0.065 151.328);
+  --color-green-900: oklch(39.3% 0.052 152.535);
+  --color-green-950: oklch(26.6% 0.036 152.934);
+  --color-emerald-50: oklch(97.9% 0.016 166.113);
+  --color-emerald-100: oklch(95.0% 0.039 163.051);
+  --color-emerald-200: oklch(90.5% 0.070 164.15);
+  --color-emerald-300: oklch(82.5% 0.079 164.978);
+  --color-emerald-400: oklch(74.5% 0.097 163.223);
+  --color-emerald-500: oklch(67.6% 0.094 162.48);
+  --color-emerald-600: oklch(59.6% 0.080 163.225);
+  --color-emerald-700: oklch(50.8% 0.065 165.612);
+  --color-emerald-800: oklch(43.2% 0.052 166.913);
+  --color-emerald-900: oklch(37.8% 0.042 168.94);
+  --color-emerald-950: oklch(26.2% 0.028 172.552);
+  --color-teal-50: oklch(98.4% 0.011 180.72);
+  --color-teal-100: oklch(95.3% 0.038 180.801);
+  --color-teal-200: oklch(91.0% 0.072 180.426);
+  --color-teal-300: oklch(83.5% 0.076 181.071);
+  --color-teal-400: oklch(75.7% 0.084 181.912);
+  --color-teal-500: oklch(68.4% 0.077 182.503);
+  --color-teal-600: oklch(60.0% 0.065 184.704);
+  --color-teal-700: oklch(51.1% 0.053 186.391);
+  --color-teal-800: oklch(43.7% 0.043 188.216);
+  --color-teal-900: oklch(38.6% 0.035 188.416);
+  --color-teal-950: oklch(27.7% 0.025 192.524);
+  --color-cyan-50: oklch(98.4% 0.014 200.873);
+  --color-cyan-100: oklch(95.6% 0.034 203.388);
+  --color-cyan-200: oklch(91.7% 0.060 205.041);
+  --color-cyan-300: oklch(84.5% 0.070 207.078);
+  --color-cyan-400: oklch(76.9% 0.085 211.53);
+  --color-cyan-500: oklch(69.5% 0.079 215.221);
+  --color-cyan-600: oklch(60.9% 0.069 221.723);
+  --color-cyan-700: oklch(52.0% 0.058 223.128);
+  --color-cyan-800: oklch(45.0% 0.047 224.283);
+  --color-cyan-900: oklch(39.8% 0.039 227.392);
+  --color-cyan-950: oklch(30.2% 0.031 229.695);
+  --color-sky-50: oklch(97.7% 0.010 236.62);
+  --color-sky-100: oklch(95.1% 0.019 236.824);
+  --color-sky-200: oklch(90.1% 0.044 230.902);
+  --color-sky-300: oklch(80.8% 0.061 230.318);
+  --color-sky-400: oklch(72.6% 0.088 232.661);
+  --color-sky-500: oklch(66.5% 0.093 237.323);
+  --color-sky-600: oklch(58.8% 0.087 241.966);
+  --color-sky-700: oklch(50.0% 0.074 242.749);
+  --color-sky-800: oklch(44.3% 0.061 240.79);
+  --color-sky-900: oklch(39.1% 0.050 240.876);
+  --color-sky-950: oklch(29.3% 0.036 243.157);
+  --color-blue-50: oklch(97.0% 0.011 254.604);
+  --color-blue-100: oklch(93.2% 0.024 255.585);
+  --color-blue-200: oklch(88.2% 0.044 254.128);
+  --color-blue-300: oklch(78.9% 0.058 251.813);
+  --color-blue-400: oklch(68.7% 0.091 254.624);
+  --color-blue-500: oklch(60.3% 0.118 259.815);
+  --color-blue-600: oklch(54.6% 0.135 262.881);
+  --color-blue-700: oklch(48.8% 0.134 264.376);
+  --color-blue-800: oklch(42.4% 0.109 265.638);
+  --color-blue-900: oklch(37.9% 0.080 265.522);
+  --color-blue-950: oklch(28.2% 0.050 267.935);
+  --color-indigo-50: oklch(96.2% 0.013 272.314);
+  --color-indigo-100: oklch(93.0% 0.026 272.788);
+  --color-indigo-200: oklch(87.0% 0.049 274.039);
+  --color-indigo-300: oklch(76.5% 0.063 274.713);
+  --color-indigo-400: oklch(65.3% 0.100 276.935);
+  --color-indigo-500: oklch(56.5% 0.128 277.117);
+  --color-indigo-600: oklch(51.1% 0.144 276.966);
+  --color-indigo-700: oklch(45.7% 0.132 277.023);
+  --color-indigo-800: oklch(39.8% 0.107 277.366);
+  --color-indigo-900: oklch(35.9% 0.079 278.697);
+  --color-indigo-950: oklch(25.7% 0.050 281.288);
+  --color-violet-50: oklch(96.9% 0.012 293.756);
+  --color-violet-100: oklch(94.3% 0.022 294.588);
+  --color-violet-200: oklch(89.4% 0.043 293.283);
+  --color-violet-300: oklch(79.1% 0.061 293.571);
+  --color-violet-400: oklch(68.2% 0.101 293.541);
+  --color-violet-500: oklch(58.6% 0.138 292.717);
+  --color-violet-600: oklch(54.1% 0.155 293.009);
+  --color-violet-700: oklch(49.1% 0.149 292.581);
+  --color-violet-800: oklch(43.2% 0.128 292.759);
+  --color-violet-900: oklch(38.0% 0.104 293.745);
+  --color-violet-950: oklch(28.3% 0.078 291.089);
+  --color-purple-50: oklch(97.7% 0.011 308.299);
+  --color-purple-100: oklch(94.6% 0.025 307.174);
+  --color-purple-200: oklch(90.2% 0.047 306.703);
+  --color-purple-300: oklch(80.7% 0.065 306.383);
+  --color-purple-400: oklch(69.4% 0.112 305.504);
+  --color-purple-500: oklch(60.7% 0.146 303.9);
+  --color-purple-600: oklch(55.8% 0.158 302.321);
+  --color-purple-700: oklch(49.6% 0.146 301.924);
+  --color-purple-800: oklch(43.8% 0.120 303.724);
+  --color-purple-900: oklch(38.1% 0.097 304.987);
+  --color-purple-950: oklch(29.1% 0.082 302.717);
+  --color-fuchsia-50: oklch(97.7% 0.013 320.058);
+  --color-fuchsia-100: oklch(95.2% 0.028 318.852);
+  --color-fuchsia-200: oklch(90.3% 0.057 319.62);
+  --color-fuchsia-300: oklch(81.3% 0.080 321.434);
+  --color-fuchsia-400: oklch(72.0% 0.131 322.16);
+  --color-fuchsia-500: oklch(64.7% 0.162 322.15);
+  --color-fuchsia-600: oklch(59.1% 0.161 322.896);
+  --color-fuchsia-700: oklch(51.8% 0.139 323.949);
+  --color-fuchsia-800: oklch(45.2% 0.116 324.591);
+  --color-fuchsia-900: oklch(40.1% 0.094 325.612);
+  --color-fuchsia-950: oklch(29.3% 0.075 325.661);
+  --color-pink-50: oklch(97.1% 0.011 343.198);
+  --color-pink-100: oklch(94.8% 0.021 342.258);
+  --color-pink-200: oklch(89.9% 0.046 343.231);
+  --color-pink-300: oklch(80.3% 0.066 346.018);
+  --color-pink-400: oklch(69.8% 0.111 349.761);
+  --color-pink-500: oklch(63.6% 0.133 354.308);
+  --color-pink-600: oklch(59.2% 0.137 0.584);
+  --color-pink-700: oklch(52.5% 0.123 3.958);
+  --color-pink-800: oklch(45.9% 0.103 3.815);
+  --color-pink-900: oklch(40.8% 0.084 2.432);
+  --color-pink-950: oklch(28.4% 0.060 3.907);
+  --color-rose-50: oklch(96.9% 0.011 12.422);
+  --color-rose-100: oklch(94.1% 0.022 12.58);
+  --color-rose-200: oklch(89.2% 0.044 10.001);
+  --color-rose-300: oklch(79.0% 0.064 11.638);
+  --color-rose-400: oklch(69.2% 0.107 13.428);
+  --color-rose-500: oklch(62.5% 0.135 16.439);
+  --color-rose-600: oklch(58.6% 0.139 17.585);
+  --color-rose-700: oklch(51.4% 0.122 16.935);
+  --color-rose-800: oklch(45.5% 0.103 13.697);
+  --color-rose-900: oklch(41.0% 0.087 10.272);
+  --color-rose-950: oklch(27.1% 0.058 12.094);
+}
+
 :root {
-  --background: #0f172a;
-  --foreground: #ededed;
+  --background: #f4ecdd;
+  --foreground: #3b3631;
 }
 
 @theme inline {
@@ -10,12 +201,15 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-mincho: var(--font-zen-old-mincho), serif;
 }
 
 body {
-  background: var(--background);
+  /* 和紙のような、細かな繊維のざらつき */
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .36  0 0 0 0 .25  0 0 0 .09 0'/></filter><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .45  0 0 0 0 .3  0 0 0 -1.6 .9'/></filter><rect width='100%' height='100%' filter='url(%23n)'/><rect width='100%' height='100%' filter='url(%23f)' opacity='.35'/></svg>") var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: var(--font-geist-sans), var(--font-noto-sans-jp),
+  font-family: var(--font-zen-maru), var(--font-geist-sans), var(--font-noto-sans-jp),
     "Hiragino Kaku Gothic ProN", "Yu Gothic UI", sans-serif;
 }
 
@@ -28,25 +222,25 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(168, 140, 110, 0.35);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.25);
+  background: rgba(168, 140, 110, 0.6);
 }
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+  scrollbar-color: rgba(168, 140, 110, 0.4) transparent;
 }
 
 /* ── 背景テクスチャ ── */
 .bg-grid-overlay {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, black 25%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, black 25%, transparent 75%);
+  /* 青海波（せいがいは）の和柄。中央から外へ向かってうっすら消える */
+  background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20'><defs><g id='s'><circle r='19.5' fill='%23faf4e8'/><circle r='19.5' fill='none' stroke='%23b45309' stroke-opacity='.22'/><circle r='14' fill='none' stroke='%23b45309' stroke-opacity='.18'/><circle r='8.5' fill='none' stroke='%23b45309' stroke-opacity='.15'/><circle r='3' fill='none' stroke='%23b45309' stroke-opacity='.12'/></g></defs><use href='%23s' x='0' y='0'/><use href='%23s' x='40' y='0'/><use href='%23s' x='20' y='10'/><use href='%23s' x='0' y='20'/><use href='%23s' x='40' y='20'/></svg>");
+  background-size: 40px 20px;
+  opacity: 0.35;
+  mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, black 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 35%, black 20%, transparent 75%);
 }
 
 /* ── カードの光沢スイープ（ホバーで光が走る） ── */
@@ -61,7 +255,7 @@ body {
   background: linear-gradient(
     105deg,
     transparent 40%,
-    rgba(255, 255, 255, 0.09) 50%,
+    rgba(255, 255, 255, 0.6) 50%,
     transparent 60%
   );
   transform: translateX(-120%);
@@ -74,7 +268,7 @@ body {
 
 /* ── タイトルのグロー ── */
 .title-glow {
-  filter: drop-shadow(0 0 18px rgba(129, 140, 248, 0.45));
+  filter: drop-shadow(0 2px 8px rgba(185, 28, 28, 0.2));
 }
 
 /* ── アニメーション ── */
@@ -188,3 +382,34 @@ body {
   }
 }
 
+
+/* ── ボタン（色つき）：和紙のざらつきと、やわらかい影 ── */
+:is(button, a)[class*="bg-gradient-to-"] {
+  position: relative;
+  isolation: isolate;
+  box-shadow:
+    0 2px 0 rgba(60, 40, 20, 0.12),
+    0 4px 10px -4px rgba(60, 40, 20, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18) !important;
+  text-shadow: 0 1px 1px rgba(40, 25, 10, 0.18);
+  letter-spacing: 0.06em;
+}
+:is(button, a)[class*="bg-gradient-to-"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 .22 0'/></filter><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.015 .4' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  0 0 0 -1.8 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/><rect width='100%' height='100%' filter='url(%23f)' opacity='.3'/></svg>");
+  mix-blend-mode: soft-light;
+}
+/* 押せないときは紙が褪せたように */
+:is(button, a)[class*="bg-gradient-to-"]:disabled {
+  filter: saturate(0.4);
+}
+/* 光が脈打つ演出は控えめに（目にやさしく） */
+.animate-glow {
+  animation-duration: 4s;
+  --glow: rgba(120, 90, 60, 0.18) !important;
+}

@@ -79,29 +79,29 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
 
   return (
     <div className="w-full max-w-sm mx-auto flex flex-col gap-3">
-      <button onClick={onLeave} className="self-start inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors">
+      <button onClick={onLeave} className="self-start inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors">
         ← {isHost ? '部屋を閉じる' : '部屋を出る'}
       </button>
 
       {/* 部屋コードと参加者 */}
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5 text-center">
-        <p className="text-xs font-bold text-white/40 uppercase tracking-widest">部屋コード</p>
-        <button onClick={copyCode} className="mt-1 text-5xl font-black tracking-[0.3em] text-white tabular-nums pl-[0.3em] hover:text-rose-200 transition-colors" title="押すとコピー">
+      <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5 text-center">
+        <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">部屋コード</p>
+        <button onClick={copyCode} className="mt-1 text-5xl font-black tracking-[0.3em] text-stone-700 tabular-nums pl-[0.3em] hover:text-rose-700 transition-colors" title="押すとコピー">
           {room.code}
         </button>
-        <p className="text-[11px] text-white/40 h-4">{copied ? 'コピーしました' : isHost ? 'みんなにこのコードを伝えてください（押すとコピー）' : ''}</p>
-        <p className="text-[11px] font-bold text-white/40 mt-3 mb-1.5">参加者 {here.length} / {MAX_PLAYERS}人</p>
+        <p className="text-[11px] text-stone-500 h-4">{copied ? 'コピーしました' : isHost ? 'みんなにこのコードを伝えてください（押すとコピー）' : ''}</p>
+        <p className="text-[11px] font-bold text-stone-500 mt-3 mb-1.5">参加者 {here.length} / {MAX_PLAYERS}人</p>
         <div className="flex flex-wrap justify-center gap-1.5">
           {room.players.map(p => (
             <span key={p.no} className={`inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border ${
-              p.connected ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-200' : 'bg-white/5 border-white/10 text-white/40'
+              p.connected ? 'bg-emerald-100 border-emerald-300 text-emerald-700' : 'bg-[#fffbf3]/75 border-stone-200 text-stone-500'
             }`}>
-              <span className={`w-1.5 h-1.5 rounded-full ${p.connected ? 'bg-emerald-400' : 'bg-white/30 animate-pulse'}`} />
+              <span className={`w-1.5 h-1.5 rounded-full ${p.connected ? 'bg-emerald-400' : 'bg-stone-200 animate-pulse'}`} />
               {playerLabel(p.no, myPlayer)}{p.no === 1 ? '（部屋主）' : ''}{p.connected ? '' : ' 接続待ち'}
             </span>
           ))}
           {room.players.length < 2 && (
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border border-dashed border-white/15 text-white/30">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full border border-dashed border-stone-300 text-stone-500">
               参加を待っています…
             </span>
           )}
@@ -111,9 +111,9 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
       {isHost ? (
         <>
           {/* 遊び方 */}
-          <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5">
-            <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-1">ルールを決める</p>
-            <p className="text-[11px] text-white/30 mb-3">変えた内容はみんなの画面にもすぐ表示されます</p>
+          <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5">
+            <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-1">ルールを決める</p>
+            <p className="text-[11px] text-stone-500 mb-3">変えた内容はみんなの画面にもすぐ表示されます</p>
             <div className="grid grid-cols-2 gap-2">
               {([
                 { v: 'battle', label: '対戦ゲーム', sub: 'テーマで古今東西' },
@@ -123,24 +123,24 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
                   key={o.v}
                   onClick={() => update({ gameType: o.v })}
                   className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all border ${
-                    s.gameType === o.v ? 'bg-rose-500/25 border-rose-400/50 text-rose-200' : 'bg-white/5 text-white/40 hover:bg-white/10 border-white/10'
+                    s.gameType === o.v ? 'bg-rose-100 border-rose-300 text-rose-700' : 'bg-[#fffbf3]/75 text-stone-500 hover:bg-stone-100 border-stone-200'
                   }`}
                 >
                   <div>{o.label}</div>
-                  <div className="text-[10px] opacity-60 mt-0.5 font-medium">{o.sub}</div>
+                  <div className="text-[10px] opacity-80 mt-0.5 font-medium">{o.sub}</div>
                 </button>
               ))}
             </div>
             {battle ? (
               <>
                 <TurnRuleSelector isOvertake={s.isOvertake} setIsOvertake={v => update({ isOvertake: v })} />
-                <p className="text-[11px] text-white/30 mt-3">
+                <p className="text-[11px] text-stone-500 mt-3">
                   {s.missOk ? 'テーマ外の単語は打ち直せる。時間切れで脱落。最後に残った1人の勝ち。' : 'テーマ外の単語や時間切れで脱落。最後に残った1人の勝ち。'}
                 </p>
               </>
             ) : (
               <div className="mt-4">
-                <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-2">遊び方</p>
+                <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">遊び方</p>
                 <div className="grid grid-cols-2 gap-2">
                   {([
                     { v: 'coop', label: '協力', sub: 'みんなで出し切る' },
@@ -151,15 +151,15 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
                       // 競争は時間切れで脱落するので、時間制限を必ず付ける
                       onClick={() => update(o.v === 'compete' ? { practiceMode: o.v, timeLimit: s.timeLimit ?? 15 } : { practiceMode: o.v })}
                       className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all border ${
-                        s.practiceMode === o.v ? 'bg-amber-500/25 border-amber-400/50 text-amber-200' : 'bg-white/5 text-white/40 hover:bg-white/10 border-white/10'
+                        s.practiceMode === o.v ? 'bg-amber-100 border-amber-300 text-amber-700' : 'bg-[#fffbf3]/75 text-stone-500 hover:bg-stone-100 border-stone-200'
                       }`}
                     >
                       <div>{o.label}</div>
-                      <div className="text-[10px] opacity-60 mt-0.5 font-medium">{o.sub}</div>
+                      <div className="text-[10px] opacity-80 mt-0.5 font-medium">{o.sub}</div>
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] text-white/30 mt-2">
+                <p className="text-[11px] text-stone-500 mt-2">
                   {s.practiceMode === 'coop'
                     ? '順番に英単語を出して、選んだレベル・ジャンルの単語をみんなで出し切ったらクリア。和訳ヒントも使える。'
                     : '順番に英単語を出す。使えない単語は何度でも打ち直せるが、時間内に出せなかったら脱落。最後に残った1人の勝ち（リストを出し切ったら点数で勝負）。'}
@@ -183,7 +183,7 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
             <>
               <LevelSelector selectedLevels={s.levels} onChange={levels => update({ levels })} variant="amber" />
               <GenreSelector genres={allGenres} selectedGenres={s.genres} onChange={genres => update({ genres })} variant="amber" />
-              <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5">
+              <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5">
                 <LimitsCard
                   onlyTime
                   charLimit={null} setCharLimit={() => {}}
@@ -198,34 +198,34 @@ export default function RoomLobby({ room, myPlayer, errorMsg, onSettings, onStar
                   } : {})}
                 />
                 {s.practiceMode === 'compete' && (
-                  <p className="text-[11px] text-amber-200/60 mt-2">競争では時間制限をなしにはできません</p>
+                  <p className="text-[11px] text-amber-700 mt-2">競争では時間制限をなしにはできません</p>
                 )}
               </div>
             </>
           )}
 
-          {errorMsg && <p role="alert" className="text-sm font-bold text-rose-300 text-center">{errorMsg}</p>}
+          {errorMsg && <p role="alert" className="text-sm font-bold text-rose-600 text-center">{errorMsg}</p>}
           <button
             onClick={start}
             disabled={!canStart}
             className={`w-full py-4 rounded-2xl font-black text-white text-lg shadow-xl transition-all active:scale-95 disabled:opacity-30 disabled:cursor-not-allowed bg-gradient-to-r ${
-              battle ? 'from-rose-500 to-pink-600 hover:from-rose-400 hover:to-pink-500' : 'from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500'
+              battle ? 'from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600' : 'from-amber-600 to-orange-700 hover:from-amber-500 hover:to-orange-600'
             }`}
           >
             {startLabel}
           </button>
         </>
       ) : (
-        <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5 text-center">
+        <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5 text-center">
           <div className="flex items-center justify-center gap-2">
             <span className="w-2 h-2 rounded-full bg-rose-400 animate-pulse" />
-            <span className="text-sm font-bold text-white/70">
+            <span className="text-sm font-bold text-stone-600">
               {room.starting ? 'まもなく始まります…' : '部屋主がルールを決めています…'}
             </span>
           </div>
-          <p className="text-xs font-bold text-white/40 uppercase tracking-widest mt-5 mb-2">今のルール</p>
+          <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mt-5 mb-2">今のルール</p>
           <RulesSummary settings={s} />
-          <p className="text-[11px] text-white/30 mt-4">部屋主が開始を押すと始まります</p>
+          <p className="text-[11px] text-stone-500 mt-4">部屋主が開始を押すと始まります</p>
         </div>
       )}
     </div>
@@ -252,13 +252,13 @@ export function RulesSummary({ settings: s }: { settings: RoomSettings }) {
     ];
   return (
     <div>
-      <p className="text-[11px] font-bold text-white/40">{battle ? '対戦ゲーム' : '練習ゲーム'}</p>
-      <p className="text-2xl font-black text-white mt-0.5">
+      <p className="text-[11px] font-bold text-stone-500">{battle ? '対戦ゲーム' : '練習ゲーム'}</p>
+      <p className="text-2xl font-black text-stone-700 mt-0.5">
         {battle ? (s.theme || 'テーマ未定') : (s.genres.length ? s.genres.join('・') : 'ジャンル未定')}
       </p>
       <div className="flex flex-wrap justify-center gap-1.5 mt-3">
         {items.filter(Boolean).map(t => (
-          <span key={t} className="text-[11px] font-bold text-white/60 bg-white/10 border border-white/10 px-2.5 py-0.5 rounded-full">{t}</span>
+          <span key={t} className="text-[11px] font-bold text-stone-600 bg-stone-100 border border-stone-200 px-2.5 py-0.5 rounded-full">{t}</span>
         ))}
       </div>
     </div>

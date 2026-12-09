@@ -32,10 +32,10 @@ function Countdown({ ms }: { ms: number }) {
   const color = ratio > 0.5 ? 'bg-emerald-400' : ratio > 0.2 ? 'bg-amber-400' : 'bg-rose-500';
   return (
     <div className="flex items-center gap-2 mb-2">
-      <div className="flex-1 bg-white/10 rounded-full h-1.5 overflow-hidden">
+      <div className="flex-1 bg-stone-100 rounded-full h-1.5 overflow-hidden">
         <div className={`h-1.5 rounded-full ${color} transition-[width] duration-100 ease-linear`} style={{ width: `${ratio * 100}%` }} />
       </div>
-      <span className="text-xs font-black tabular-nums text-white/60 w-7 text-right">{Math.ceil(left / 1000)}s</span>
+      <span className="text-xs font-black tabular-nums text-stone-600 w-7 text-right">{Math.ceil(left / 1000)}s</span>
     </div>
   );
 }
@@ -71,21 +71,21 @@ export default function PracticeBoard({
     <div className="flex flex-col gap-3">
       {/* ヘッダー */}
       <div className="flex items-center justify-between">
-        <button onClick={() => setConfirm('leave')} className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors">
+        <button onClick={() => setConfirm('leave')} className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors">
           ← 退出
         </button>
-        <span className="text-xs font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 px-3 py-1 rounded-full">
+        <span className="text-xs font-bold text-amber-700 bg-amber-100 border border-amber-200 px-3 py-1 rounded-full">
           練習ゲーム・{coop ? '協力' : '競争'}
         </span>
       </div>
 
       {/* 進み具合 */}
       <div>
-        <div className="flex justify-between text-xs text-white/40 mb-1.5">
+        <div className="flex justify-between text-xs text-stone-500 mb-1.5">
           <span>{s.genres.join('・')}（{s.levels.map(l => l.replace('Level ', 'Lv.')).join(' ')}）</span>
           <span>{used} / {room.wordList.length} 語</span>
         </div>
-        <div className="w-full bg-white/10 rounded-full h-1.5">
+        <div className="w-full bg-stone-100 rounded-full h-1.5">
           <div className="bg-gradient-to-r from-amber-400 to-orange-500 h-1.5 rounded-full transition-all duration-500" style={{ width: `${pct}%` }} />
         </div>
       </div>
@@ -93,15 +93,15 @@ export default function PracticeBoard({
       {/* プレイヤー */}
       <div className="flex flex-wrap gap-1.5">
         {coop && (
-          <span className="text-xs font-black text-white bg-white/10 border border-white/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-black text-stone-700 bg-stone-100 border border-stone-200 px-3 py-1 rounded-full">
             チーム {teamScore} pt
           </span>
         )}
         {inGame.map(p => (
           <span key={p.no} className={`text-xs font-bold px-2.5 py-1 rounded-full border transition-all ${
             p.no === room.currentPlayer
-              ? 'bg-amber-500/25 border-amber-400/60 text-amber-100'
-              : 'bg-white/5 border-white/10 text-white/50'
+              ? 'bg-amber-100 border-amber-300 text-amber-700'
+              : 'bg-[#fffbf3]/75 border-stone-200 text-stone-600'
           } ${p.eliminated || !p.connected ? 'opacity-40' : ''}`}>
             {playerLabel(p.no, myPlayer)}{coop ? ` ${p.words}語` : ` ${p.score}pt`}{p.spellFixes > 0 ? `・修正${p.spellFixes}` : ''}
             {!p.connected && '（切断）'}
@@ -110,25 +110,25 @@ export default function PracticeBoard({
       </div>
 
       {/* 出した単語 */}
-      <div ref={chatRef} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 h-72 overflow-y-auto flex flex-col gap-3">
+      <div ref={chatRef} className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-4 h-72 overflow-y-auto flex flex-col gap-3">
         {room.history.length === 0 ? (
-          <div className="flex-1 flex items-center justify-center text-white/25 text-sm font-medium">
+          <div className="flex-1 flex items-center justify-center text-stone-500 text-sm font-medium">
             順番に英単語を出していこう
           </div>
         ) : room.history.map((h, i) => {
           const mine = h.player === myPlayer;
           return (
             <div key={i} className={`flex flex-col animate-bubble-in ${mine ? 'items-end' : 'items-start'}`}>
-              <span className="text-[10px] font-bold text-white/35 mb-1 px-1">{playerLabel(h.player, myPlayer)}</span>
+              <span className="text-[10px] font-bold text-stone-500 mb-1 px-1">{playerLabel(h.player, myPlayer)}</span>
               <div className={`max-w-full px-3.5 py-2.5 rounded-2xl ${
-                mine ? 'bg-gradient-to-br from-amber-500 to-orange-600 text-white rounded-tr-none shadow-lg' : 'bg-white/10 text-white border border-white/15 rounded-tl-none'
+                mine ? 'bg-gradient-to-br from-amber-600 to-orange-700 text-white rounded-tr-none shadow-lg' : 'bg-stone-100 text-stone-700 border border-stone-300 rounded-tl-none'
               }`}>
                 <div className="flex items-baseline gap-x-2 gap-y-1 flex-wrap">
                   <span className="text-lg font-black tracking-wide break-all">{h.word}</span>
-                  {h.translation && <span className={`text-sm font-bold ${mine ? 'text-white' : 'text-white/85'}`}>{h.translation}</span>}
+                  {h.translation && <span className="text-sm font-bold opacity-80">{h.translation}</span>}
                   <span className="inline-flex items-center gap-1 self-center whitespace-nowrap">
                     {h.level && h.level !== 'Unknown' && (
-                      <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${mine ? 'bg-black/30 text-white' : (LEVEL_BADGE[h.level] ?? 'bg-white/20 text-white')}`}>
+                      <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-black ${mine ? 'bg-black/30 text-white' : (LEVEL_BADGE[h.level] ?? 'bg-stone-200 text-stone-700')}`}>
                         {h.level.replace('Level ', 'Lv.')}
                       </span>
                     )}
@@ -138,7 +138,7 @@ export default function PracticeBoard({
                   </span>
                 </div>
                 {h.typedAs && (
-                  <div className="mt-1.5 text-white/90">
+                  <div className="mt-1.5">
                     <SpellDiff typed={h.typedAs} correct={h.word} />
                   </div>
                 )}
@@ -149,19 +149,19 @@ export default function PracticeBoard({
       </div>
 
       {notice && (
-        <div role="status" className="bg-amber-500/10 border border-amber-400/30 text-amber-200 text-sm font-bold rounded-2xl px-4 py-2.5 text-center">
+        <div role="status" className="bg-amber-50 border border-amber-200 text-amber-700 text-sm font-bold rounded-2xl px-4 py-2.5 text-center">
           {notice}
         </div>
       )}
       {errorMsg && (
-        <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-2.5 text-center">
+        <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-2.5 text-center">
           {errorMsg}
         </div>
       )}
 
       {/* 入力 */}
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4">
-        <p className="text-xs font-bold text-white/50 mb-2">
+      <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-4">
+        <p className="text-xs font-bold text-stone-600 mb-2">
           {room.judging
             ? '判定中…'
             : isMyTurn
@@ -173,7 +173,7 @@ export default function PracticeBoard({
         )}
         <div className="flex items-center gap-2">
           <input
-            className="flex-1 min-w-0 bg-white/10 border border-white/10 rounded-xl px-3 py-2.5 outline-none text-white font-bold placeholder:text-white/20 focus:border-amber-400/60 transition-colors disabled:opacity-50"
+            className="flex-1 min-w-0 bg-stone-100 border border-stone-200 rounded-xl px-3 py-2.5 outline-none text-stone-700 font-bold placeholder:text-stone-400 focus:border-amber-300 transition-colors disabled:opacity-50"
             value={input}
             onChange={e => setInput(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && isMyTurn && onPlay()}
@@ -184,7 +184,7 @@ export default function PracticeBoard({
           <button
             onClick={onPlay}
             disabled={!isMyTurn || room.judging || !input.trim()}
-            className="px-5 py-2.5 rounded-xl font-black text-white bg-gradient-to-r from-amber-500 to-orange-600 shadow-lg transition-all active:scale-95 disabled:opacity-30 shrink-0"
+            className="px-5 py-2.5 rounded-xl font-black text-white bg-gradient-to-r from-amber-600 to-orange-700 shadow-lg transition-all active:scale-95 disabled:opacity-30 shrink-0"
           >
             {room.judging ? '…' : '送信'}
           </button>
@@ -195,14 +195,14 @@ export default function PracticeBoard({
             <button
               onClick={onHint}
               disabled={!canHint}
-              className="text-xs font-bold text-amber-300/90 border border-amber-400/30 hover:bg-amber-500/10 rounded-full px-3 py-1.5 transition-colors disabled:opacity-30"
+              className="text-xs font-bold text-amber-700 border border-amber-200 hover:bg-amber-50 rounded-full px-3 py-1.5 transition-colors disabled:opacity-30"
             >
               ヒント（和訳）を1つ見る
             </button>
             {openHints.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-2">
                 {openHints.map(w => (
-                  <span key={w.word} className="text-xs font-bold text-amber-200 bg-amber-500/15 border border-amber-400/30 px-2.5 py-1 rounded-full">
+                  <span key={w.word} className="text-xs font-bold text-amber-700 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-full">
                     {w.translation || '（訳なし）'}
                   </span>
                 ))}
@@ -215,7 +215,7 @@ export default function PracticeBoard({
       {/* リタイア・退出 */}
       {confirm ? (
         <div className="self-center flex items-center gap-2 animate-fade-up">
-          <span className="text-xs text-white/60">
+          <span className="text-xs text-stone-600">
             {confirm === 'retire' ? 'みんなのゲームを終わりにしますか？' : coop ? '退出しますか？' : '退出しますか？（あなたは脱落になります）'}
           </span>
           <button
@@ -224,19 +224,19 @@ export default function PracticeBoard({
           >
             {confirm === 'retire' ? 'リタイアする' : '退出する'}
           </button>
-          <button onClick={() => setConfirm(null)} className="text-xs font-bold text-white/50 border border-white/10 hover:bg-white/10 rounded-full px-3 py-1.5">
+          <button onClick={() => setConfirm(null)} className="text-xs font-bold text-stone-600 border border-stone-200 hover:bg-stone-100 rounded-full px-3 py-1.5">
             続ける
           </button>
         </div>
       ) : (
         <button
           onClick={() => setConfirm('retire')}
-          className="self-center text-xs font-bold text-white/30 hover:text-rose-300 border border-white/10 hover:border-rose-400/40 rounded-full px-4 py-1.5 transition-colors"
+          className="self-center text-xs font-bold text-stone-500 hover:text-rose-600 border border-stone-200 hover:border-rose-300 rounded-full px-4 py-1.5 transition-colors"
         >
           リタイア（みんな終了）
         </button>
       )}
-      <p className="text-[11px] text-white/30 text-center">部屋コード {room.code}</p>
+      <p className="text-[11px] text-stone-500 text-center">部屋コード {room.code}</p>
     </div>
   );
 }

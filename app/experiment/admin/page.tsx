@@ -51,24 +51,24 @@ export default function ExperimentAdminPage() {
   return (
     <PageShell variant="amber" contentKey="admin">
       <div className="flex flex-col gap-4">
-        <h1 className="text-xl font-black text-white">実験の記録（研究者用）</h1>
-        <p className="text-white/50 text-xs leading-relaxed">
+        <h1 className="text-xl font-black text-stone-700">実験の記録（研究者用）</h1>
+        <p className="text-stone-600 text-xs leading-relaxed">
           参加者には見せないでください。語セットは参加者 ID 順に
           {EXPERIMENT_ORDER.map((s, i) => `${i ? '→' : ''}${SET_NAMES[s]}`).join('')} の順で割り当てられます。
           15 秒ごとに自動で更新します。
         </p>
 
         <div className="grid grid-cols-3 gap-2">
-          <a href="/api/experiment?format=rounds" className="py-3 rounded-2xl text-center text-sm font-black text-white bg-gradient-to-r from-amber-500 to-orange-600">周ごと CSV</a>
-          <a href="/api/experiment?format=words" className="py-3 rounded-2xl text-center text-sm font-black text-white bg-gradient-to-r from-amber-500 to-orange-600">単語ごと CSV</a>
-          <a href="/api/experiment?format=json" className="py-3 rounded-2xl text-center text-sm font-black text-white/80 bg-white/10 border border-white/20">全記録 JSON</a>
+          <a href="/api/experiment?format=rounds" className="py-3 rounded-2xl text-center text-sm font-black text-white bg-gradient-to-r from-amber-600 to-orange-700">周ごと CSV</a>
+          <a href="/api/experiment?format=words" className="py-3 rounded-2xl text-center text-sm font-black text-white bg-gradient-to-r from-amber-600 to-orange-700">単語ごと CSV</a>
+          <a href="/api/experiment?format=json" className="py-3 rounded-2xl text-center text-sm font-black text-stone-700 bg-stone-100 border border-stone-300">全記録 JSON</a>
         </div>
 
-        {error && <p role="alert" className="text-rose-300 text-sm font-bold">{error}</p>}
+        {error && <p role="alert" className="text-rose-600 text-sm font-bold">{error}</p>}
 
-        <div className="bg-white/5 border border-white/10 rounded-2xl overflow-x-auto">
-          <table className="w-full text-sm text-white/80">
-            <thead className="text-white/40 text-xs">
+        <div className="bg-[#fffbf3]/75 border border-stone-200 rounded-2xl overflow-x-auto">
+          <table className="w-full text-sm text-stone-700">
+            <thead className="text-stone-500 text-xs">
               <tr>
                 <th className="px-3 py-2 text-left">ID</th>
                 <th className="px-3 py-2 text-left">語セット</th>
@@ -78,26 +78,26 @@ export default function ExperimentAdminPage() {
             </thead>
             <tbody>
               {rows === null ? (
-                <tr><td colSpan={4} className="px-3 py-6 text-center text-white/30">読み込み中…</td></tr>
+                <tr><td colSpan={4} className="px-3 py-6 text-center text-stone-500">読み込み中…</td></tr>
               ) : rows.length === 0 ? (
-                <tr><td colSpan={4} className="px-3 py-6 text-center text-white/30">まだ記録がありません</td></tr>
+                <tr><td colSpan={4} className="px-3 py-6 text-center text-stone-500">まだ記録がありません</td></tr>
               ) : rows.map(r => (
-                <tr key={r.sessionId} className="border-t border-white/5">
+                <tr key={r.sessionId} className="border-t border-stone-100">
                   <td className="px-3 py-2 font-black">
                     {r.pid}
-                    {dupPids.has(r.pid) && <span className="ml-1 text-[10px] text-rose-300">重複</span>}
+                    {dupPids.has(r.pid) && <span className="ml-1 text-[10px] text-rose-600">重複</span>}
                   </td>
                   <td className="px-3 py-2">{SET_NAMES[r.set] ?? r.set}</td>
                   <td className="px-3 py-2 tabular-nums">{time(r.startedAt)}</td>
                   <td className="px-3 py-2">
-                    {r.ended ? <span className="text-emerald-300 font-bold">終了</span> : <span>{r.rounds} / {ROUNDS} 周</span>}
+                    {r.ended ? <span className="text-emerald-600 font-bold">終了</span> : <span>{r.rounds} / {ROUNDS} 周</span>}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="text-white/30 text-xs">記録 {count} 件</p>
+        <p className="text-stone-500 text-xs">記録 {count} 件</p>
       </div>
     </PageShell>
   );

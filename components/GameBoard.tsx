@@ -25,11 +25,11 @@ function TurnTimer({ seconds, paused, onTimeout }: { seconds: number; paused: bo
   const remainSec = Math.ceil(tenths / 10);
   const ratio = tenths / (seconds * 10);
   const barColor = ratio > 0.5 ? 'bg-emerald-400' : ratio > 0.2 ? 'bg-amber-400' : 'bg-rose-500';
-  const textColor = ratio > 0.5 ? 'text-white/50' : ratio > 0.2 ? 'text-amber-300' : 'text-rose-400';
+  const textColor = ratio > 0.5 ? 'text-stone-600' : ratio > 0.2 ? 'text-amber-700' : 'text-rose-600';
 
   return (
     <div className="flex items-center gap-2 px-2 pt-1.5 pb-0.5">
-      <div className="flex-1 bg-white/10 rounded-full h-1.5 overflow-hidden">
+      <div className="flex-1 bg-stone-100 rounded-full h-1.5 overflow-hidden">
         <div
           className={`h-1.5 rounded-full ${barColor} transition-[width] duration-100 ease-linear`}
           style={{ width: `${ratio * 100}%` }}
@@ -107,17 +107,17 @@ export default function GameBoard({
   }, [history]);
 
   const statusGradient = isP1Turn
-    ? 'from-indigo-500 to-violet-600'
-    : 'from-rose-500 to-pink-600';
+    ? 'from-indigo-600 to-blue-800'
+    : 'from-red-600 to-rose-700';
 
   const sendBtnGradient = isP1Turn
-    ? 'from-indigo-500 to-violet-600 shadow-indigo-500/40'
-    : 'from-rose-500 to-pink-600 shadow-rose-500/40';
+    ? 'from-indigo-600 to-blue-800 shadow-indigo-300/40'
+    : 'from-red-600 to-rose-700 shadow-rose-300/40';
 
   const bubbleStyle = (item: ChatMessage) => {
-    if (item.isUser) return 'bg-gradient-to-br from-indigo-500 to-violet-600 text-white rounded-tr-none shadow-lg shadow-indigo-500/20';
-    if (isPvP) return 'bg-gradient-to-br from-rose-500 to-pink-600 text-white rounded-tl-none shadow-lg shadow-rose-500/20';
-    return 'bg-white/10 text-white border border-white/10 rounded-tl-none backdrop-blur-sm';
+    if (item.isUser) return 'bg-gradient-to-br from-indigo-600 to-blue-800 text-white rounded-tr-none shadow-lg shadow-indigo-300/40';
+    if (isPvP) return 'bg-gradient-to-br from-red-600 to-rose-700 text-white rounded-tl-none shadow-lg shadow-rose-300/40';
+    return 'bg-stone-100 text-stone-700 border border-stone-200 rounded-tl-none backdrop-blur-sm';
   };
 
   return (
@@ -126,21 +126,21 @@ export default function GameBoard({
       <div className="flex items-center justify-between px-1">
         <button
           onClick={onReset}
-          className="inline-flex items-center gap-1 text-white/40 hover:text-white/70 text-sm font-medium transition-colors"
+          className="inline-flex items-center gap-1 text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors"
         >
           {backLabel}
         </button>
-        <div className="flex items-center gap-2 bg-white/10 border border-white/10 backdrop-blur-sm px-3 py-1.5 rounded-full max-w-[55%]">
-          <span className="text-white/40 text-xs font-semibold shrink-0">テーマ</span>
-          <span className="text-white text-sm font-black tracking-wide truncate" title={theme.toUpperCase()}>{theme.toUpperCase()}</span>
+        <div className="flex items-center gap-2 bg-stone-100 border border-stone-200 backdrop-blur-sm px-3 py-1.5 rounded-full max-w-[55%]">
+          <span className="text-stone-500 text-xs font-semibold shrink-0">テーマ</span>
+          <span className="text-stone-700 text-sm font-black tracking-wide truncate" title={theme.toUpperCase()}>{theme.toUpperCase()}</span>
           {posLimit && (
-            <span className="text-indigo-300 text-xs font-bold border-l border-white/15 pl-2 shrink-0">{posLimit}</span>
+            <span className="text-indigo-600 text-xs font-bold border-l border-stone-300 pl-2 shrink-0">{posLimit}</span>
           )}
         </div>
         {!isPvP && history.length > 0 && (
           <button
             onClick={onEndGame}
-            className="text-white/40 hover:text-white/70 text-sm font-medium transition-colors"
+            className="text-stone-500 hover:text-stone-600 text-sm font-medium transition-colors"
           >
             終了 →
           </button>
@@ -150,7 +150,7 @@ export default function GameBoard({
 
       {/* お題の定義（判定基準を全員に共有する） */}
       {themeDefinition && (
-        <p className="text-[11px] text-white/35 text-center px-4 -mt-1 leading-relaxed">
+        <p className="text-[11px] text-stone-500 text-center px-4 -mt-1 leading-relaxed">
           {themeDefinition}
         </p>
       )}
@@ -159,7 +159,7 @@ export default function GameBoard({
       <div className={`bg-gradient-to-r ${statusGradient} rounded-2xl p-4 shadow-lg`}>
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-semibold text-white/60">
+            <p className="text-xs font-semibold text-white/70">
               {modeText ?? (isPvP ? (isOvertake ? 'スコアモード' : '2人対戦モード') : isSpellTrap ? 'スペルチェックモード' : 'ソロモード')}
             </p>
             <p className="text-lg font-black text-white mt-0.5">
@@ -187,7 +187,7 @@ export default function GameBoard({
               <div className="flex gap-4">
                 {([1, 2] as const).map((p, i) => (
                   <div key={p} className="text-center">
-                    <p className="text-[10px] font-bold text-white/50">{playerLabel(p)}</p>
+                    <p className="text-[10px] font-bold text-white/70">{playerLabel(p)}</p>
                     <p className={`text-2xl font-black text-white ${(i === 0 ? currentPlayer === 1 : currentPlayer === 2) ? 'opacity-100' : 'opacity-40'}`}>
                       {i === 0 ? scores.p1 : scores.p2}
                     </p>
@@ -196,7 +196,7 @@ export default function GameBoard({
               </div>
             ) : (
               <div className="text-center">
-                <p className="text-[10px] font-bold text-white/50">SCORE</p>
+                <p className="text-[10px] font-bold text-white/70">SCORE</p>
                 <p className="text-3xl font-black text-white tabular-nums drop-shadow-[0_0_10px_rgba(255,255,255,0.4)]">{totalScore}</p>
               </div>
             )}
@@ -205,9 +205,9 @@ export default function GameBoard({
       </div>
 
       {/* チャット履歴 */}
-      <div ref={chatRef} className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-4 h-96 overflow-y-auto flex flex-col gap-3">
+      <div ref={chatRef} className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-4 h-96 overflow-y-auto flex flex-col gap-3">
         {history.length === 0 ? (
-          <div className="flex-1 flex flex-col items-center justify-center text-white/20">
+          <div className="flex-1 flex flex-col items-center justify-center text-stone-500">
             <p className="text-sm font-medium">最初の英単語を入力してください</p>
           </div>
         ) : (
@@ -218,7 +218,7 @@ export default function GameBoard({
                   <span className="text-lg font-black">{item.word}</span>
                   {item.level && item.level !== 'Unknown' && (
                     <span
-                      className={`text-[10px] px-2 py-0.5 rounded-full font-black ${LEVEL_BADGE[item.level] ?? 'bg-white/20 text-white'}`}
+                      className={`text-[10px] px-2 py-0.5 rounded-full font-black ${LEVEL_BADGE[item.level] ?? 'bg-stone-200 text-stone-700'}`}
                       title={item.levelEstimated ? 'JACET8000リスト外のためAIが推定したレベル' : undefined}
                     >
                       {item.levelEstimated ? '≈' : ''}{item.level.replace('Level ', 'Lv.')}
@@ -229,15 +229,15 @@ export default function GameBoard({
                   )}
                 </div>
                 {item.typedAs && (
-                  <div className="mt-1.5 text-white/90">
+                  <div className="mt-1.5">
                     <SpellDiff typed={item.typedAs} correct={item.word} />
                   </div>
                 )}
                 {item.translation && (
-                  <p className="text-xs mt-1 text-white/60">{item.translation}</p>
+                  <p className="text-xs mt-1 opacity-75">{item.translation}</p>
                 )}
                 {item.score != null && item.score > 0 && (
-                  <p className="text-[11px] mt-1.5 font-bold text-white/50">+{item.score} pt</p>
+                  <p className="text-[11px] mt-1.5 font-bold opacity-80">+{item.score} pt</p>
                 )}
               </div>
             </div>
@@ -249,7 +249,7 @@ export default function GameBoard({
       {canChallenge && (
         <button
           onClick={onChallenge}
-          className="w-full py-2.5 rounded-2xl font-black text-sm text-amber-300 bg-amber-500/10 border border-amber-400/30 hover:bg-amber-500/20 hover:border-amber-400/50 transition-all active:scale-[0.98] backdrop-blur-sm"
+          className="w-full py-2.5 rounded-2xl font-black text-sm text-amber-700 bg-amber-50 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 transition-all active:scale-[0.98] backdrop-blur-sm"
         >
           「{lastMsg.word}」のスペルミスを指摘する！
         </button>
@@ -257,20 +257,20 @@ export default function GameBoard({
 
       {/* オンライン対戦のお知らせ（相手の接続が切れた など） */}
       {notice && (
-        <div role="status" className="bg-amber-500/10 border border-amber-400/30 text-amber-200 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+        <div role="status" className="bg-amber-50 border border-amber-200 text-amber-700 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
           {notice}
         </div>
       )}
 
       {/* エラー表示 */}
       {errorMsg && (
-        <div role="alert" className="bg-rose-500/15 border border-rose-400/30 text-rose-300 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
+        <div role="alert" className="bg-rose-100 border border-rose-200 text-rose-600 text-sm font-bold rounded-2xl px-4 py-3 text-center backdrop-blur-sm">
           {errorMsg}
         </div>
       )}
 
       {/* 入力エリア */}
-      <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl p-2">
+      <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-2xl p-2">
         {timeLimit !== null && (
           <TurnTimer
             key={`${history.length}-${currentPlayer}`}
@@ -287,7 +287,7 @@ export default function GameBoard({
                 className={`mx-0.5 w-5 h-1.5 rounded-full transition-colors ${
                   i < input.length
                     ? input.length === charLimit ? 'bg-emerald-400' : 'bg-indigo-400'
-                    : 'bg-white/15'
+                    : 'bg-stone-200/70'
                 }`}
               />
             ))}
@@ -295,7 +295,7 @@ export default function GameBoard({
         )}
         <div className="flex items-center gap-2">
           <input
-            className="flex-1 bg-transparent px-3 py-2.5 outline-none text-white font-bold placeholder:text-white/20"
+            className="flex-1 bg-transparent px-3 py-2.5 outline-none text-stone-700 font-bold placeholder:text-stone-400"
             value={input}
             maxLength={charLimit ?? undefined}
             onChange={(e) => setInput(e.target.value)}
@@ -312,7 +312,7 @@ export default function GameBoard({
           />
           {charLimit !== null && (
             <span className={`text-sm font-black tabular-nums w-10 text-center ${
-              input.length === charLimit ? 'text-emerald-400' : input.length > charLimit ? 'text-rose-400' : 'text-white/20'
+              input.length === charLimit ? 'text-emerald-600' : input.length > charLimit ? 'text-rose-600' : 'text-stone-500'
             }`}>
               {input.length}/{charLimit}
             </span>
@@ -323,7 +323,7 @@ export default function GameBoard({
             className={`px-6 py-2.5 rounded-xl font-black text-white bg-gradient-to-r ${sendBtnGradient} shadow-lg transition-all active:scale-95 disabled:opacity-30`}
           >
             {loading ? (
-              <span className="inline-block w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin align-[-2px]" />
+              <span className="inline-block w-4 h-4 border-2 border-stone-300 border-t-white rounded-full animate-spin align-[-2px]" />
             ) : '送信'}
           </button>
         </div>

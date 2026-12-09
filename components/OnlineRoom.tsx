@@ -144,9 +144,9 @@ export default function OnlineRoom({ session, onExit }: { session: OnlineSession
   if (fatalError) {
     return (
       <Panel>
-        <p className="text-lg font-black text-white">部屋に入れませんでした</p>
-        <p className="text-sm text-white/60 mt-2">{fatalError}</p>
-        <button onClick={onExit} className="mt-5 w-full py-3 rounded-2xl font-black text-white bg-white/10 border border-white/10 hover:bg-white/15 transition-all">
+        <p className="text-lg font-black text-stone-700">部屋に入れませんでした</p>
+        <p className="text-sm text-stone-600 mt-2">{fatalError}</p>
+        <button onClick={onExit} className="mt-5 w-full py-3 rounded-2xl font-black text-stone-700 bg-stone-100 border border-stone-200 hover:bg-stone-200/70 transition-all">
           ロビーへ戻る
         </button>
       </Panel>
@@ -156,11 +156,11 @@ export default function OnlineRoom({ session, onExit }: { session: OnlineSession
   if (connection === 'closed') {
     return (
       <Panel>
-        <p className="text-lg font-black text-white">接続できませんでした</p>
-        <p className="text-sm text-white/60 mt-2">
+        <p className="text-lg font-black text-stone-700">接続できませんでした</p>
+        <p className="text-sm text-stone-600 mt-2">
           通信が不安定か、この公開先ではオンライン対戦が使えません（kokin.aoisakana.com で使えます）。
         </p>
-        <button onClick={onExit} className="mt-5 w-full py-3 rounded-2xl font-black text-white bg-white/10 border border-white/10 hover:bg-white/15 transition-all">
+        <button onClick={onExit} className="mt-5 w-full py-3 rounded-2xl font-black text-stone-700 bg-stone-100 border border-stone-200 hover:bg-stone-200/70 transition-all">
           ロビーへ戻る
         </button>
       </Panel>
@@ -170,9 +170,9 @@ export default function OnlineRoom({ session, onExit }: { session: OnlineSession
   if (!room || !myPlayer) {
     return (
       <Panel>
-        <div className="w-8 h-8 mx-auto border-2 border-rose-400/40 border-t-rose-400 rounded-full animate-spin" />
-        <p className="text-sm text-white/60 mt-4">{session.mode === 'create' ? '部屋を作っています…' : `部屋 ${code} に接続しています…`}</p>
-        <button onClick={leave} className="mt-5 text-sm text-white/40 hover:text-white/70">やめる</button>
+        <div className="w-8 h-8 mx-auto border-2 border-rose-300 border-t-rose-400 rounded-full animate-spin" />
+        <p className="text-sm text-stone-600 mt-4">{session.mode === 'create' ? '部屋を作っています…' : `部屋 ${code} に接続しています…`}</p>
+        <button onClick={leave} className="mt-5 text-sm text-stone-500 hover:text-stone-600">やめる</button>
       </Panel>
     );
   }
@@ -249,10 +249,10 @@ export default function OnlineRoom({ session, onExit }: { session: OnlineSession
   return (
     <div className="flex flex-col gap-3">
       {confirmLeave && (
-        <div className="flex items-center justify-center gap-2 bg-white/5 border border-white/10 rounded-2xl px-3 py-2.5 animate-fade-up">
-          <span className="text-xs text-white/70">{iAmOut ? '部屋から出ますか？' : '退出すると脱落になります。退出しますか？'}</span>
+        <div className="flex items-center justify-center gap-2 bg-[#fffbf3]/75 border border-stone-200 rounded-2xl px-3 py-2.5 animate-fade-up">
+          <span className="text-xs text-stone-600">{iAmOut ? '部屋から出ますか？' : '退出すると脱落になります。退出しますか？'}</span>
           <button onClick={leave} className="text-xs font-bold text-white bg-rose-500/80 hover:bg-rose-500 rounded-full px-3 py-1.5">退出する</button>
-          <button onClick={() => setConfirmLeave(false)} className="text-xs font-bold text-white/60 border border-white/10 rounded-full px-3 py-1.5 hover:bg-white/10">続ける</button>
+          <button onClick={() => setConfirmLeave(false)} className="text-xs font-bold text-stone-600 border border-stone-200 rounded-full px-3 py-1.5 hover:bg-stone-100">続ける</button>
         </div>
       )}
       <GameBoard
@@ -295,14 +295,14 @@ export default function OnlineRoom({ session, onExit }: { session: OnlineSession
         notice={notice}
         backLabel="← 退出"
       />
-      <p className="text-[11px] text-white/30 text-center">部屋コード {code}</p>
+      <p className="text-[11px] text-stone-500 text-center">部屋コード {code}</p>
     </div>
   );
 }
 
 function Panel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="w-full max-w-sm mx-auto bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-7 text-center animate-fade-up">
+    <div className="w-full max-w-sm mx-auto bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-7 text-center animate-fade-up">
       {children}
     </div>
   );

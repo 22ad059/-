@@ -7,25 +7,25 @@ export type Level = typeof LEVELS[number];
 
 /** border 付きバッジ（一覧・結果画面） */
 export const LEVEL_COLORS: Record<string, string> = {
-  'Level 1': 'bg-sky-500/20 text-sky-300 border-sky-400/30',
-  'Level 2': 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
-  'Level 3': 'bg-lime-500/20 text-lime-300 border-lime-400/30',
-  'Level 4': 'bg-yellow-500/20 text-yellow-300 border-yellow-400/30',
-  'Level 5': 'bg-orange-500/20 text-orange-300 border-orange-400/30',
-  'Level 6': 'bg-red-500/20 text-red-300 border-red-400/30',
-  'Level 7': 'bg-purple-500/20 text-purple-300 border-purple-400/30',
-  'Level 8': 'bg-slate-500/20 text-slate-300 border-slate-400/30',
-  'Unknown': 'bg-white/10 text-white/40 border-white/10',
+  'Level 1': 'bg-sky-100 text-sky-700 border-sky-200',
+  'Level 2': 'bg-emerald-100 text-emerald-700 border-emerald-200',
+  'Level 3': 'bg-lime-100 text-lime-700 border-lime-200',
+  'Level 4': 'bg-yellow-100 text-yellow-700 border-yellow-200',
+  'Level 5': 'bg-orange-100 text-orange-700 border-orange-200',
+  'Level 6': 'bg-red-100 text-red-700 border-red-200',
+  'Level 7': 'bg-purple-100 text-purple-700 border-purple-200',
+  'Level 8': 'bg-stone-100 text-stone-700 border-stone-200',
+  'Unknown': 'bg-stone-100 text-stone-500 border-stone-200',
 };
 
 /** border なしバッジ（チャットバブル内） */
 export const LEVEL_BADGE: Record<string, string> = {
-  'Level 1': 'bg-sky-400/30 text-sky-200',
-  'Level 2': 'bg-emerald-400/30 text-emerald-200',
-  'Level 3': 'bg-lime-400/30 text-lime-200',
-  'Level 4': 'bg-yellow-400/30 text-yellow-200',
-  'Level 5': 'bg-orange-400/30 text-orange-200',
-  'Level 6': 'bg-red-400/30 text-red-200',
-  'Level 7': 'bg-purple-400/30 text-purple-200',
-  'Level 8': 'bg-slate-400/30 text-slate-200',
+  'Level 1': 'bg-sky-100 text-sky-700',
+  'Level 2': 'bg-emerald-100 text-emerald-700',
+  'Level 3': 'bg-lime-100 text-lime-700',
+  'Level 4': 'bg-yellow-100 text-yellow-700',
+  'Level 5': 'bg-orange-100 text-orange-700',
+  'Level 6': 'bg-red-100 text-red-700',
+  'Level 7': 'bg-purple-100 text-purple-700',
+  'Level 8': 'bg-stone-100 text-stone-700',
 };

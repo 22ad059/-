@@ -32,15 +32,15 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex-1 flex items-center justify-center bg-slate-50 px-4">
+    <main className="flex-1 flex items-center justify-center px-4">
       <form
         onSubmit={submit}
-        className="w-full max-w-sm bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col gap-4"
+        className="w-full max-w-sm bg-[#fffbf3]/90 rounded-3xl shadow-lg shadow-stone-300/40 border border-stone-200 p-7 flex flex-col gap-4"
       >
-        <h1 className="text-2xl font-bold text-slate-800 text-center tracking-wide">
+        <h1 className="text-2xl font-black font-mincho text-center tracking-wide bg-gradient-to-r from-red-700 via-amber-600 to-red-700 bg-clip-text text-transparent">
           英語・デ・古今東西ゲーム
         </h1>
-        <label htmlFor="passcode" className="text-sm text-slate-600 text-center">
+        <label htmlFor="passcode" className="text-sm text-stone-600 text-center">
           合言葉を入力してください
         </label>
         <input
@@ -50,7 +50,7 @@ export default function LoginPage() {
           autoComplete="off"
           value={passcode}
           onChange={(e) => setPasscode(e.target.value)}
-          className="w-full rounded-lg border border-slate-300 px-4 py-3 text-lg text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400"
+          className="w-full rounded-xl border border-stone-300 bg-white/70 px-4 py-3 text-lg text-stone-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
         />
         {error && (
           <p role="alert" className="text-sm text-red-600 text-center">
@@ -60,7 +60,7 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={loading || !passcode.trim()}
-          className="w-full rounded-lg bg-indigo-600 text-white font-bold py-3 disabled:opacity-50 hover:bg-indigo-700 transition-colors"
+          className="w-full rounded-xl bg-gradient-to-r from-indigo-600 to-blue-800 hover:from-indigo-500 hover:to-blue-700 text-white font-black py-3 disabled:opacity-50 transition-colors"
         >
           {loading ? '確認中…' : 'はじめる'}
         </button>

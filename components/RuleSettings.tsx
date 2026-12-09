@@ -8,33 +8,33 @@ export const POS_OPTIONS = ['名詞', '動詞', '形容詞', '副詞'];
 export function TurnRuleSelector({ isOvertake, setIsOvertake }: { isOvertake: boolean; setIsOvertake: (v: boolean) => void }) {
   return (
     <div className="mt-4 animate-fade-up">
-      <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-2">ターン交代ルール</p>
+      <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2">ターン交代ルール</p>
       <div className="grid grid-cols-2 gap-2">
         <button
           onClick={() => setIsOvertake(false)}
           className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all border ${
             !isOvertake
-              ? 'bg-rose-500/25 border-rose-400/50 text-rose-200'
-              : 'bg-white/5 text-white/40 hover:bg-white/10 border-white/10'
+              ? 'bg-rose-100 border-rose-300 text-rose-700'
+              : 'bg-[#fffbf3]/75 text-stone-500 hover:bg-stone-100 border-stone-200'
           }`}
         >
           <div>交互</div>
-          <div className="text-[10px] opacity-60 mt-0.5 font-medium">1語ごとに交代</div>
+          <div className="text-[10px] opacity-80 mt-0.5 font-medium">1語ごとに交代</div>
         </button>
         <button
           onClick={() => setIsOvertake(true)}
           className={`py-2.5 px-2 rounded-xl text-xs font-bold transition-all border ${
             isOvertake
-              ? 'bg-rose-500/25 border-rose-400/50 text-rose-200'
-              : 'bg-white/5 text-white/40 hover:bg-white/10 border-white/10'
+              ? 'bg-rose-100 border-rose-300 text-rose-700'
+              : 'bg-[#fffbf3]/75 text-stone-500 hover:bg-stone-100 border-stone-200'
           }`}
         >
           <div>スコア</div>
-          <div className="text-[10px] opacity-60 mt-0.5 font-medium">相手を超えるまで続ける</div>
+          <div className="text-[10px] opacity-80 mt-0.5 font-medium">相手を超えるまで続ける</div>
         </button>
       </div>
       {isOvertake && (
-        <p className="text-[11px] text-white/30 mt-2">
+        <p className="text-[11px] text-stone-500 mt-2">
           相手のスコアを超えるまで連続で回答。難しい単語で一気に逆転しよう。
         </p>
       )}
@@ -50,11 +50,11 @@ export function ThemeCard({ theme, setTheme, onEnter, autoFocus = true }: {
   autoFocus?: boolean;
 }) {
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5">
-      <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-3">テーマ</p>
+    <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5">
+      <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-3">テーマ</p>
       <input
         autoFocus={autoFocus}
-        className="w-full bg-white/10 border border-white/10 text-white font-bold text-lg text-center p-3 rounded-2xl outline-none focus:border-indigo-400 focus:bg-white/15 transition-all placeholder:text-white/20"
+        className="w-full bg-stone-100 border border-stone-200 text-stone-700 font-bold text-lg text-center p-3 rounded-2xl outline-none focus:border-indigo-400 focus:bg-stone-200/70 transition-all placeholder:text-stone-400"
         placeholder="例：OCEAN、ANIMAL..."
         value={theme}
         onChange={(e) => setTheme(e.target.value.toUpperCase())}
@@ -67,8 +67,8 @@ export function ThemeCard({ theme, setTheme, onEnter, autoFocus = true }: {
             onClick={() => setTheme(t)}
             className={`text-xs font-bold px-2.5 py-1 rounded-full border transition-all ${
               theme === t
-                ? 'bg-indigo-500/30 border-indigo-400/50 text-indigo-300'
-                : 'bg-white/5 border-white/10 text-white/40 hover:text-white/70 hover:bg-white/10'
+                ? 'bg-indigo-200 border-indigo-300 text-indigo-600'
+                : 'bg-[#fffbf3]/75 border-stone-200 text-stone-500 hover:text-stone-600 hover:bg-stone-100'
             }`}
           >
             {t}
@@ -107,12 +107,12 @@ export function LimitsCard({ charLimit, setCharLimit, posLimit, setPosLimit, tim
     setMissOk(!missOk);
   };
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5">
+    <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5">
       {!onlyTime && (
         <>
       {/* 品詞 */}
       <div>
-        <p className="text-xs font-bold text-white/40 uppercase tracking-widest mb-2.5">品詞制限</p>
+        <p className="text-xs font-bold text-stone-500 uppercase tracking-widest mb-2.5">品詞制限</p>
         <div className="flex flex-wrap gap-1.5">
           {[null, ...POS_OPTIONS].map(pos => (
             <button
@@ -120,8 +120,8 @@ export function LimitsCard({ charLimit, setCharLimit, posLimit, setPosLimit, tim
               onClick={() => setPosLimit(pos)}
               className={`text-sm font-bold px-3.5 py-1.5 rounded-full border transition-all ${
                 posLimit === pos
-                  ? 'bg-indigo-500/30 border-indigo-400/50 text-indigo-300'
-                  : 'bg-white/5 border-white/10 text-white/40 hover:text-white/70 hover:bg-white/10'
+                  ? 'bg-indigo-200 border-indigo-300 text-indigo-600'
+                  : 'bg-[#fffbf3]/75 border-stone-200 text-stone-500 hover:text-stone-600 hover:bg-stone-100'
               }`}
             >
               {pos ?? 'なし'}
@@ -131,22 +131,22 @@ export function LimitsCard({ charLimit, setCharLimit, posLimit, setPosLimit, tim
       </div>
 
       {/* 文字数 */}
-      <div className="border-t border-white/10 mt-4 pt-4">
+      <div className="border-t border-stone-200 mt-4 pt-4">
         <div className="flex items-center justify-between">
-          <p className="text-xs font-bold text-white/40 uppercase tracking-widest">文字数制限</p>
+          <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">文字数制限</p>
           <div className="flex items-center gap-3">
             {charLimit !== null && (
               <div className="flex items-center gap-1.5">
                 <button onClick={() => setCharLimit(Math.max(2, charLimit - 1))} disabled={charLimit <= 2}
-                  className="w-8 h-8 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed">−</button>
-                <span className="text-lg font-black text-white tabular-nums w-12 text-center">{charLimit}<span className="text-xs text-white/40 font-bold ml-0.5">字</span></span>
+                  className="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed">−</button>
+                <span className="text-lg font-black text-stone-700 tabular-nums w-12 text-center">{charLimit}<span className="text-xs text-stone-500 font-bold ml-0.5">字</span></span>
                 <button onClick={() => setCharLimit(Math.min(12, charLimit + 1))} disabled={charLimit >= 12}
-                  className="w-8 h-8 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed">＋</button>
+                  className="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed">＋</button>
               </div>
             )}
             <button
               onClick={() => setCharLimit(charLimit === null ? 5 : null)}
-              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${charLimit !== null ? 'bg-indigo-500' : 'bg-white/15'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${charLimit !== null ? 'bg-indigo-500' : 'bg-stone-300'}`}
             >
               <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${charLimit !== null ? 'left-6' : 'left-1'}`} />
             </button>
@@ -158,44 +158,44 @@ export function LimitsCard({ charLimit, setCharLimit, posLimit, setPosLimit, tim
       )}
 
       {/* 時間 */}
-      <div className={onlyTime ? '' : 'border-t border-white/10 mt-4 pt-4'}>
+      <div className={onlyTime ? '' : 'border-t border-stone-200 mt-4 pt-4'}>
         <div className="flex items-center justify-between">
-          <p className="text-xs font-bold text-white/40 uppercase tracking-widest">時間制限</p>
+          <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">時間制限</p>
           <div className="flex items-center gap-3">
             {timeLimit !== null && (
               <div className="flex items-center gap-1.5">
                 <button onClick={() => setTimeLimit(Math.max(5, timeLimit - 5))} disabled={timeLimit <= 5}
-                  className="w-8 h-8 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed">−</button>
-                <span className="text-lg font-black text-white tabular-nums w-12 text-center">{timeLimit}<span className="text-xs text-white/40 font-bold ml-0.5">秒</span></span>
+                  className="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed">−</button>
+                <span className="text-lg font-black text-stone-700 tabular-nums w-12 text-center">{timeLimit}<span className="text-xs text-stone-500 font-bold ml-0.5">秒</span></span>
                 <button onClick={() => setTimeLimit(Math.min(60, timeLimit + 5))} disabled={timeLimit >= 60}
-                  className="w-8 h-8 rounded-lg bg-white/10 text-white font-bold hover:bg-white/20 transition-colors border border-white/10 disabled:opacity-20 disabled:cursor-not-allowed">＋</button>
+                  className="w-8 h-8 rounded-lg bg-stone-100 text-stone-700 font-bold hover:bg-stone-200 transition-colors border border-stone-200 disabled:opacity-20 disabled:cursor-not-allowed">＋</button>
               </div>
             )}
             <button
               onClick={toggleTime}
-              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${timeLimit !== null ? 'bg-indigo-500' : 'bg-white/15'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${timeLimit !== null ? 'bg-indigo-500' : 'bg-stone-300'}`}
             >
               <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${timeLimit !== null ? 'left-6' : 'left-1'}`} />
             </button>
           </div>
         </div>
         {timeLimit !== null && (
-          <p className="text-[11px] text-white/30 mt-2">1手 {timeLimit} 秒。時間切れになるとそのプレイヤーの負け</p>
+          <p className="text-[11px] text-stone-500 mt-2">1手 {timeLimit} 秒。時間切れになるとそのプレイヤーの負け</p>
         )}
       </div>
 
       {/* ミスOK */}
       {setMissOk && (
-        <div className="border-t border-white/10 mt-4 pt-4">
+        <div className="border-t border-stone-200 mt-4 pt-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-white/40 uppercase tracking-widest">ミスOK</p>
-              <p className="text-[11px] text-white/30 mt-1">使えない単語は何度でも打ち直せる。時間切れでアウト</p>
+              <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">ミスOK</p>
+              <p className="text-[11px] text-stone-500 mt-1">使えない単語は何度でも打ち直せる。時間切れでアウト</p>
             </div>
             <button
               onClick={toggleMissOk}
               aria-pressed={!!missOk}
-              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${missOk ? 'bg-indigo-500' : 'bg-white/15'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${missOk ? 'bg-indigo-500' : 'bg-stone-300'}`}
             >
               <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${missOk ? 'left-6' : 'left-1'}`} />
             </button>
@@ -205,16 +205,16 @@ export function LimitsCard({ charLimit, setCharLimit, posLimit, setPosLimit, tim
 
       {/* つづり1文字OK */}
       {setSpellFix && (
-        <div className="border-t border-white/10 mt-4 pt-4">
+        <div className="border-t border-stone-200 mt-4 pt-4">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs font-bold text-white/40 uppercase tracking-widest">つづり1文字OK</p>
-              <p className="text-[11px] text-white/30 mt-1">つづりが1文字違うだけなら直して認める。得点は半分</p>
+              <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">つづり1文字OK</p>
+              <p className="text-[11px] text-stone-500 mt-1">つづりが1文字違うだけなら直して認める。得点は半分</p>
             </div>
             <button
               onClick={() => setSpellFix(!spellFix)}
               aria-pressed={!!spellFix}
-              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${spellFix ? 'bg-indigo-500' : 'bg-white/15'}`}
+              className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${spellFix ? 'bg-indigo-500' : 'bg-stone-300'}`}
             >
               <span className={`absolute top-1 w-4 h-4 bg-white rounded-full shadow transition-all ${spellFix ? 'left-6' : 'left-1'}`} />
             </button>

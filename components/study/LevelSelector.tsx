@@ -3,14 +3,14 @@ import { LEVELS } from '@/lib/constants';
 type Variant = 'emerald' | 'violet' | 'amber';
 
 const ACTIVE: Record<Variant, string> = {
-  emerald: 'from-emerald-500 to-teal-600 shadow-emerald-500/20',
-  violet:  'from-violet-500 to-indigo-600 shadow-violet-500/20',
-  amber:   'from-amber-500 to-orange-600 shadow-amber-500/20',
+  emerald: 'from-emerald-500 to-teal-600 shadow-emerald-300/40',
+  violet:  'from-indigo-600 to-blue-800 shadow-indigo-300/40',
+  amber:   'from-amber-600 to-orange-700 shadow-amber-300/40',
 };
 const LINK: Record<Variant, string> = {
-  emerald: 'text-emerald-400/70 hover:text-emerald-400',
-  violet:  'text-violet-400/70  hover:text-violet-400',
-  amber:   'text-amber-400/70   hover:text-amber-400',
+  emerald: 'text-emerald-600 hover:text-emerald-600',
+  violet:  'text-indigo-600  hover:text-indigo-600',
+  amber:   'text-amber-700   hover:text-amber-700',
 };
 
 interface Props {
@@ -28,9 +28,9 @@ export default function LevelSelector({ selectedLevels, onChange, variant = 'eme
       : [...selectedLevels, lv]);
 
   return (
-    <div className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-5">
+    <div className="bg-[#fffbf3]/75 backdrop-blur-xl border border-stone-200 rounded-3xl p-5">
       <div className="flex items-center justify-between mb-3">
-        <p className="text-xs font-bold text-white/40 uppercase tracking-widest">レベルを選択</p>
+        <p className="text-xs font-bold text-stone-500 uppercase tracking-widest">レベルを選択</p>
         <button
           onClick={() => onChange(allSelected ? [] : [...LEVELS])}
           className={`text-xs font-bold transition-colors ${LINK[variant]}`}
@@ -48,7 +48,7 @@ export default function LevelSelector({ selectedLevels, onChange, variant = 'eme
               className={`py-3 rounded-xl font-bold text-sm transition-all border ${
                 active
                   ? `bg-gradient-to-br ${ACTIVE[variant]} text-white shadow-lg border-transparent`
-                  : 'bg-white/5 text-white/30 hover:bg-white/10 border-white/10'
+                  : 'bg-[#fffbf3]/75 text-stone-500 hover:bg-stone-100 border-stone-200'
               }`}
             >
               Lv.{lv.split(' ')[1]}
@@ -56,7 +56,7 @@ export default function LevelSelector({ selectedLevels, onChange, variant = 'eme
           );
         })}
       </div>
-      <p className="text-xs text-white/30 mt-3 text-center">
+      <p className="text-xs text-stone-500 mt-3 text-center">
         {selectedLevels.length === 0
           ? 'レベルを選んでください'
           : `${selectedLevels.length} / ${LEVELS.length} レベル選択中`}

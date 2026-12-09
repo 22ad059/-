@@ -208,13 +208,13 @@ export default function Game() {
         : !isThemeSet ? 'lobby' : isGameOver ? 'result' : 'game';
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 flex flex-col items-center px-4 py-10">
+    <div className="min-h-screen flex flex-col items-center px-4 py-10">
       {/* 背景装飾 */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
         <div className="absolute inset-0 bg-grid-overlay" />
-        <div className="absolute -top-40 -right-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl animate-float-a" />
-        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-violet-600/20 rounded-full blur-3xl animate-float-b" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-emerald-600/10 rounded-full blur-3xl" />
+        <div className="absolute -top-40 -right-40 w-96 h-96 bg-red-200/40 rounded-full blur-3xl animate-float-a" />
+        <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-amber-200/50 rounded-full blur-3xl animate-float-b" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-orange-100/50 rounded-full blur-3xl" />
       </div>
 
       {/* ヘッダー：トップ画面のみ表示 */}
@@ -222,11 +222,11 @@ export default function Game() {
         <header className="relative mb-8 text-center animate-fade-up">
           <button onClick={goToTop} className="group inline-flex items-center gap-2 mb-2">
             <span className="text-3xl group-hover:scale-110 transition-transform">🌏</span>
-            <h1 className="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-indigo-300 to-white bg-clip-text text-transparent animate-gradient-x title-glow">
-              英語<span className="text-indigo-400">・デ・</span>古今東西
+            <h1 className="text-3xl font-black font-mincho tracking-wide bg-gradient-to-r from-red-700 via-amber-600 to-red-700 bg-clip-text text-transparent animate-gradient-x title-glow">
+              英語<span className="text-indigo-800">・デ・</span>古今東西
             </h1>
           </button>
-          <p className="text-white/40 text-sm">テーマに沿った英単語を出し合おう</p>
+          <p className="text-stone-500 text-sm">テーマに沿った英単語を出し合おう</p>
         </header>
       )}
 
@@ -238,40 +238,40 @@ export default function Game() {
             {/* ゲームカード */}
             <button
               onClick={() => setShowTop(false)}
-              className="group card-shine w-full text-left bg-gradient-to-br from-indigo-500/20 to-violet-600/20 backdrop-blur-xl border border-indigo-400/20 rounded-3xl p-7 hover:border-indigo-400/50 hover:from-indigo-500/30 hover:to-violet-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-indigo-950/50"
+              className="group card-shine w-full text-left bg-gradient-to-br from-[#fffcf5] to-indigo-50 backdrop-blur-xl border border-indigo-200 rounded-3xl p-7 hover:border-indigo-300 hover:from-white hover:to-indigo-100 hover:-translate-y-1 hover:shadow-2xl hover:shadow-indigo-300/40 transition-all duration-300 active:scale-[0.98] shadow-lg shadow-stone-300/40"
             >
               <div className="flex items-start justify-between mb-4">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/battle-icon.png" alt="" className="h-14 w-auto" />
-                <span className="text-xs font-bold text-indigo-400/60 uppercase tracking-widest border border-indigo-400/20 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-bold text-indigo-600 uppercase tracking-widest border border-indigo-200 px-2.5 py-1 rounded-full">
                   GAME
                 </span>
               </div>
-              <h2 className="text-2xl font-black text-white mb-1">対戦ゲーム</h2>
-              <p className="text-white/40 text-sm leading-relaxed">
+              <h2 className="text-2xl font-black text-stone-700 mb-1">対戦ゲーム</h2>
+              <p className="text-stone-500 text-sm leading-relaxed">
                 テーマを決めて英単語を出し合おう。<br />
                 ソロ（AI対戦）または2人対戦で遊べる。
               </p>
               <div className="flex gap-2 mt-5">
-                <span className="text-xs font-bold text-indigo-300/60 bg-indigo-500/10 border border-indigo-400/20 px-2.5 py-1 rounded-full">ソロ</span>
-                <span className="text-xs font-bold text-rose-300/60 bg-rose-500/10 border border-rose-400/20 px-2.5 py-1 rounded-full">2人対戦</span>
-                <span className="text-xs font-bold text-amber-300/60 bg-amber-500/10 border border-amber-400/20 px-2.5 py-1 rounded-full">JACET8000</span>
+                <span className="text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full">ソロ</span>
+                <span className="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">2人対戦</span>
+                <span className="text-xs font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-full">JACET8000</span>
               </div>
             </button>
 
             {/* オンラインカード */}
             <button
               onClick={() => { setShowTop(false); setShowOnline(true); }}
-              className="group card-shine w-full text-left bg-gradient-to-br from-rose-500/20 to-pink-600/20 backdrop-blur-xl border border-rose-400/20 rounded-3xl p-5 hover:border-rose-400/50 hover:from-rose-500/30 hover:to-pink-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-rose-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-rose-950/50 flex items-center gap-4"
+              className="group card-shine w-full text-left bg-gradient-to-br from-[#fffcf5] to-rose-50 backdrop-blur-xl border border-rose-200 rounded-3xl p-5 hover:border-rose-300 hover:from-white hover:to-rose-100 hover:-translate-y-1 hover:shadow-2xl hover:shadow-rose-300/40 transition-all duration-300 active:scale-[0.98] shadow-lg shadow-stone-300/40 flex items-center gap-4"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/friend-icon.png" alt="" className="h-14 w-auto shrink-0" />
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1">
-                  <h2 className="text-lg font-black text-white">オンライン</h2>
-                  <span className="text-[10px] font-bold text-rose-400/70 uppercase tracking-widest border border-rose-400/20 px-2 py-0.5 rounded-full">ONLINE</span>
+                  <h2 className="text-lg font-black text-stone-700">オンライン</h2>
+                  <span className="text-[10px] font-bold text-rose-600 uppercase tracking-widest border border-rose-200 px-2 py-0.5 rounded-full">ONLINE</span>
                 </div>
-                <p className="text-white/40 text-xs leading-relaxed">
+                <p className="text-stone-500 text-xs leading-relaxed">
                   部屋コードで別々の端末から2〜6人で。<br />対戦ゲームも練習ゲームも遊べる。
                 </p>
               </div>
@@ -281,43 +281,43 @@ export default function Game() {
             <div className="grid grid-cols-2 gap-4">
               <Link
                 href="/study"
-                className="group card-shine text-left bg-gradient-to-br from-emerald-500/20 to-teal-600/20 backdrop-blur-xl border border-emerald-400/20 rounded-3xl p-5 hover:border-emerald-400/50 hover:from-emerald-500/30 hover:to-teal-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-emerald-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-emerald-950/50 block"
+                className="group card-shine text-left bg-gradient-to-br from-[#fffcf5] to-emerald-50 backdrop-blur-xl border border-emerald-200 rounded-3xl p-5 hover:border-emerald-300 hover:from-white hover:to-emerald-100 hover:-translate-y-1 hover:shadow-2xl hover:shadow-emerald-300/40 transition-all duration-300 active:scale-[0.98] shadow-lg shadow-stone-300/40 block"
               >
                 <div className="flex items-start justify-between mb-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/study-icon.png" alt="" className="h-12 w-auto" />
-                  <span className="text-[10px] font-bold text-emerald-400/60 uppercase tracking-widest border border-emerald-400/20 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-widest border border-emerald-200 px-2 py-0.5 rounded-full">
                     STUDY
                   </span>
                 </div>
-                <h2 className="text-lg font-black text-white mb-1">単語学習</h2>
-                <p className="text-white/40 text-xs leading-relaxed">
+                <h2 className="text-lg font-black text-stone-700 mb-1">単語学習</h2>
+                <p className="text-stone-500 text-xs leading-relaxed">
                   クイズ形式または<br />一覧で確認できる。
                 </p>
                 <div className="flex flex-wrap gap-1.5 mt-4">
-                  <span className="text-[10px] font-bold text-emerald-300/60 bg-emerald-500/10 border border-emerald-400/20 px-2 py-0.5 rounded-full">一覧</span>
-                  <span className="text-[10px] font-bold text-teal-300/60 bg-teal-500/10 border border-teal-400/20 px-2 py-0.5 rounded-full">クイズ</span>
+                  <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">一覧</span>
+                  <span className="text-[10px] font-bold text-teal-600 bg-teal-50 border border-teal-200 px-2 py-0.5 rounded-full">クイズ</span>
                 </div>
               </Link>
 
               <Link
                 href="/practice"
-                className="group card-shine text-left bg-gradient-to-br from-amber-500/20 to-orange-600/20 backdrop-blur-xl border border-amber-400/20 rounded-3xl p-5 hover:border-amber-400/50 hover:from-amber-500/30 hover:to-orange-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-amber-950/50 block"
+                className="group card-shine text-left bg-gradient-to-br from-[#fffcf5] to-amber-50 backdrop-blur-xl border border-amber-200 rounded-3xl p-5 hover:border-amber-300 hover:from-white hover:to-amber-100 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-300/40 transition-all duration-300 active:scale-[0.98] shadow-lg shadow-stone-300/40 block"
               >
                 <div className="flex items-start justify-between mb-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/practice-icon.png" alt="" className="h-12 w-auto" />
-                  <span className="text-[10px] font-bold text-amber-400/60 uppercase tracking-widest border border-amber-400/20 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-bold text-amber-700 uppercase tracking-widest border border-amber-200 px-2 py-0.5 rounded-full">
                     PRACTICE
                   </span>
                 </div>
-                <h2 className="text-lg font-black text-white mb-1">練習ゲーム</h2>
-                <p className="text-white/40 text-xs leading-relaxed">
+                <h2 className="text-lg font-black text-stone-700 mb-1">練習ゲーム</h2>
+                <p className="text-stone-500 text-xs leading-relaxed">
                   単語リストから<br />AIと対戦して学ぼう。
                 </p>
                 <div className="flex flex-wrap gap-1.5 mt-4">
-                  <span className="text-[10px] font-bold text-amber-300/60 bg-amber-500/10 border border-amber-400/20 px-2 py-0.5 rounded-full">AI対戦</span>
-                  <span className="text-[10px] font-bold text-orange-300/60 bg-orange-500/10 border border-orange-400/20 px-2 py-0.5 rounded-full">制限なし</span>
+                  <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">AI対戦</span>
+                  <span className="text-[10px] font-bold text-orange-700 bg-orange-50 border border-orange-200 px-2 py-0.5 rounded-full">制限なし</span>
                 </div>
               </Link>
             </div>
@@ -325,19 +325,19 @@ export default function Game() {
             {/* 実験ページへ */}
             <Link
               href="/experiment"
-              className="group card-shine flex items-center gap-4 text-left bg-gradient-to-br from-sky-500/20 to-indigo-600/20 backdrop-blur-xl border border-sky-400/20 rounded-3xl p-5 hover:border-sky-400/50 hover:from-sky-500/30 hover:to-indigo-600/30 hover:-translate-y-1 hover:shadow-2xl hover:shadow-sky-500/25 transition-all duration-300 active:scale-[0.98] shadow-xl shadow-sky-950/50"
+              className="group card-shine flex items-center gap-4 text-left bg-gradient-to-br from-[#fffcf5] to-sky-50 backdrop-blur-xl border border-sky-200 rounded-3xl p-5 hover:border-sky-300 hover:from-white hover:to-sky-100 hover:-translate-y-1 hover:shadow-2xl hover:shadow-sky-300/40 transition-all duration-300 active:scale-[0.98] shadow-lg shadow-stone-300/40"
             >
               <div className="text-3xl" aria-hidden>🧪</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-1">
-                  <h2 className="text-lg font-black text-white">実験に参加する</h2>
-                  <span className="text-[10px] font-bold text-sky-400/70 uppercase tracking-widest border border-sky-400/20 px-2 py-0.5 rounded-full">EXPERIMENT</span>
+                  <h2 className="text-lg font-black text-stone-700">実験に参加する</h2>
+                  <span className="text-[10px] font-bold text-sky-600 uppercase tracking-widest border border-sky-200 px-2 py-0.5 rounded-full">EXPERIMENT</span>
                 </div>
-                <p className="text-white/40 text-xs leading-relaxed">
+                <p className="text-stone-500 text-xs leading-relaxed">
                   参加者 ID を入れて、研究用の実験をはじめる。
                 </p>
               </div>
-              <span className="text-white/30 text-xl group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
+              <span className="text-stone-500 text-xl group-hover:translate-x-1 transition-transform" aria-hidden>→</span>
             </Link>
           </div>
         )}
