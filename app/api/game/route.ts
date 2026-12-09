@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { aiParams } from '@/lib/aiModel';
 import { NextResponse } from 'next/server';
 import { calculateScore } from '@/utils/scoreCalculator';
 import { lookupTranslation, lookupEntry, loadWords } from '@/lib/wordLoader';
@@ -166,10 +167,9 @@ async function handleGenrePractice(
 JSON形式のみで回答: {"is_english": boolean, "fits_genre": boolean, "reason": string, "level_estimate": number, "translation": string, "is_synonym": boolean, "is_antonym": boolean}`;
 
   const res = await openai.chat.completions.create({
-    model: 'gpt-4o-mini',
+    ...aiParams(0.2),
     messages: [{ role: 'user', content: prompt }],
     response_format: { type: 'json_object' },
-    temperature: 0.2,
   });
   const ai = JSON.parse(res.choices[0].message.content || '{}');
 
@@ -288,10 +288,9 @@ export async function POST(req: Request) {
 JSON形式のみで回答: {"is_synonym": boolean, "is_antonym": boolean, "ai_response": string}`;
 
         const aiRes = await openai.chat.completions.create({
-          model: 'gpt-4o-mini',
+          ...aiParams(0.3),
           messages: [{ role: 'user', content: practicePrompt }],
           response_format: { type: 'json_object' },
-          temperature: 0.3,
         });
         const aiData = JSON.parse(aiRes.choices[0].message.content || '{}');
         isSynonym = aiData.is_synonym ?? false;
@@ -371,10 +370,9 @@ JSON形式のみで回答: {"is_synonym": boolean, "is_antonym": boolean, "ai_re
   // 1 語を AI に判定させる（品詞制限は辞書でも二重チェックする）
   const judge = async (w: string) => {
     const response = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      ...aiParams(0.3),
       messages: [{ role: 'user', content: promptFor(w) }],
       response_format: { type: 'json_object' },
-      temperature: 0.3,
     });
     const d = JSON.parse(response.choices[0].message.content || '{}');
     // 品詞制限の二重チェック: AI判定と辞書のどちらも制限品詞に一致しない場合は不合格にする

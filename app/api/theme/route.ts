@@ -1,4 +1,5 @@
 import OpenAI from 'openai';
+import { aiParams } from '@/lib/aiModel';
 import { NextResponse } from 'next/server';
 
 /**
@@ -28,10 +29,9 @@ JSON形式のみで回答: {"definition": string}`;
 
   try {
     const res = await openai.chat.completions.create({
-      model: 'gpt-4o-mini',
+      ...aiParams(0.3),
       messages: [{ role: 'user', content: prompt }],
       response_format: { type: 'json_object' },
-      temperature: 0.3,
     });
     const data = JSON.parse(res.choices[0].message.content || '{}');
     return NextResponse.json({
